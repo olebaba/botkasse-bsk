@@ -3,6 +3,7 @@ import React, { useEffect, useState, useMemo, useCallback } from 'react'
 import { type Spiller } from '@/lib/spillereService.ts'
 import Loading from '@/app/loading.tsx'
 import type { Forseelse } from '@/app/api/boter/typer/route.ts'
+import type { Bot } from '@/app/api/boter/[spiller_id]/route.ts'
 import SpillerKort from './SpillerKort'
 import { useNavbarHeight } from '@/hooks/useNavbarHeight'
 import { useScrollToCard } from '@/hooks/useScrollToCard'
@@ -18,6 +19,8 @@ interface SpillerBøterProps {
     settFavorittSpiller: (spillerId: string | null) => void
     erFavoritt: (spillerId: string) => boolean
     setVippsDialog: (vippsInfo: { spiller: Spiller; valgtSesong: string }) => void
+    onBotOppdatert?: (bot: Bot) => void
+    onBotSlettet?: (botId: string) => void
 }
 
 const sorteringsvalg = [
@@ -36,6 +39,8 @@ export default function SpillerBøter({
     settFavorittSpiller,
     erFavoritt,
     setVippsDialog,
+    onBotOppdatert,
+    onBotSlettet,
 }: SpillerBøterProps) {
     const [merInfoSpiller, setMerInfoSpiller] = useState<Spiller | undefined>(undefined)
     const [visAlleSesonger, setVisAlleSesonger] = useState(false)
@@ -148,6 +153,8 @@ export default function SpillerBøter({
                         erEgenSpiller={spiller.id === String(bruker?.spiller_id)}
                         bruker={bruker}
                         favorittSpillerId={favorittSpillerId}
+                        onBotOppdatert={onBotOppdatert}
+                        onBotSlettet={onBotSlettet}
                     />
                 ))}
             </div>

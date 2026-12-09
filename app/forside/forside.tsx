@@ -15,10 +15,12 @@ import Header from '@/komponenter/ui/Header.tsx'
 import UtgifterModal from '@/komponenter/boter/UtgifterModal.tsx'
 import { beregnSum } from '@/lib/botBeregning.ts'
 import { summerUtgifter } from '@/lib/utgiftService.ts'
+import { fjernBotFraSpillere, oppdaterBotISpillere } from '@/lib/spillerListe.ts'
 import new_release from '@/ikoner/new-release.svg'
 import type { User } from 'lucia'
 import type { ActionResult } from '@/lib/auth/authConfig.ts'
 import type { Spiller } from '@/lib/spillereService'
+import type { Bot } from '@/app/api/boter/[spiller_id]/route.ts'
 
 interface ForsideProps {
     bruker?: User
@@ -26,13 +28,21 @@ interface ForsideProps {
 }
 
 const Forside = ({ bruker, gjestebrukerAction }: ForsideProps) => {
-    const { spillere, loading: lasterSpillere } = useSpillere(true)
+    const { spillere, setSpillereMedBoter, loading: lasterSpillere } = useSpillere(true)
     const { forseelser } = useForseelser()
     const { utgifter, laster: lasterUtgifter, error: utgiftFeil } = useUtgifter()
     const [visUtgifter, setVisUtgifter] = useState(false)
     const { favorittSpillerId, settFavorittSpiller, erFavoritt } = useFavorittSpiller()
     const [prioritertSpillerMerInfo, setPrioritertSpillerMerInfo] = useState(false)
     const [vippsDialog, setVippsDialog] = useState<{ spiller: Spiller; valgtSesong: string } | undefined>(undefined)
+
+    const handleBotOppdatert = (oppdatertBot: Bot) => {
+        setSpillereMedBoter((forrige) => oppdaterBotISpillere(forrige, oppdatertBot))
+    }
+
+    const handleBotSlettet = (botId: string) => {
+        setSpillereMedBoter((forrige) => fjernBotFraSpillere(forrige, botId))
+    }
 
     const favorittSpiller = useMemo(() => {
         if (!favorittSpillerId || spillere.length === 0) return null
@@ -132,6 +142,8 @@ const Forside = ({ bruker, gjestebrukerAction }: ForsideProps) => {
                         erEgenSpiller={prioritertSpiller.id === String(bruker?.spiller_id)}
                         bruker={bruker}
                         favorittSpillerId={favorittSpillerId}
+                        onBotOppdatert={handleBotOppdatert}
+                        onBotSlettet={handleBotSlettet}
                     />
                 </div>
             )}
@@ -146,6 +158,8 @@ const Forside = ({ bruker, gjestebrukerAction }: ForsideProps) => {
                 settFavorittSpiller={settFavorittSpiller}
                 erFavoritt={erFavoritt}
                 setVippsDialog={setVippsDialog}
+                onBotOppdatert={handleBotOppdatert}
+                onBotSlettet={handleBotSlettet}
             />
         </div>
     )

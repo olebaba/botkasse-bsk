@@ -16,6 +16,7 @@ import Header from '@/komponenter/ui/Header'
 import MetrikkBoks from '@/komponenter/ui/MetrikkBoks'
 import type { Spiller } from '@/lib/spillereService'
 import type { Forseelse } from '@/app/api/boter/typer/route'
+import type { Bot } from '@/app/api/boter/[spiller_id]/route.ts'
 import dayjs from '@/lib/dayjs.ts'
 import type { User } from 'lucia'
 import Sjerneikon from '@/ikoner/Sjerneikon'
@@ -34,6 +35,8 @@ interface SpillerKortProps {
     erEgenSpiller: boolean
     bruker?: User
     favorittSpillerId: string | null
+    onBotOppdatert?: (bot: Bot) => void
+    onBotSlettet?: (botId: string) => void
 }
 
 const SpillerKort: React.FC<SpillerKortProps> = ({
@@ -49,6 +52,8 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
     erEgenSpiller,
     bruker,
     favorittSpillerId,
+    onBotOppdatert,
+    onBotSlettet,
 }) => {
     const [valgtSesong, setValgtSesong] = useState<string>('')
 
@@ -256,6 +261,8 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                         visResultatAction={visResultat}
                         visAlleSesonger={visAlleSesonger}
                         valgtSesong={valgtSesong === 'alle' ? '' : valgtSesong}
+                        onBotOppdatert={onBotOppdatert}
+                        onBotSlettet={onBotSlettet}
                     />
                     {melding && (
                         <div className="mt-2" onClick={(e) => e.stopPropagation()}>

@@ -9,6 +9,7 @@ import { AlertTypes } from '@/komponenter/ui/AlertBanner.tsx'
 import type { Bot } from '@/app/api/boter/[spiller_id]/route.ts'
 import { filtrerBoterForSesong, filtrerBoterForSpesifikkSesong } from '@/lib/botBeregning'
 import BotBoks from '@/komponenter/boter/BotBoks'
+import RedigerBotModal from '@/komponenter/boter/RedigerBotModal.tsx'
 
 export const ListBoter = ({
     forseelser,
@@ -17,6 +18,8 @@ export const ListBoter = ({
     visResultatAction,
     visAlleSesonger = false,
     valgtSesong,
+    onBotOppdatert,
+    onBotSlettet,
 }: {
     forseelser: Forseelse[]
     spiller: Spiller
@@ -24,11 +27,14 @@ export const ListBoter = ({
     visResultatAction: (melding: string, type: AlertTypes) => void
     visAlleSesonger?: boolean
     valgtSesong?: string
+    onBotOppdatert?: (bot: Bot) => void
+    onBotSlettet?: (botId: string) => void
 }) => {
     const sorterBoter = (boter: Bot[]) => [...boter].sort((a, b) => dayjs(a.dato).valueOf() - dayjs(b.dato).valueOf())
 
     const [boterForSpiller, setBoterForSpiller] = useState<Bot[]>(() => sorterBoter(spiller.boter))
     const [visBetalte, setVisBetalte] = useState(false)
+    const [botSomRedigeres, setBotSomRedigeres] = useState<Bot | null>(null)
 
     const filtrerteBoter = valgtSesong
         ? filtrerBoterForSpesifikkSesong(boterForSpiller, valgtSesong)
@@ -55,6 +61,7 @@ export const ListBoter = ({
             const oppdaterteBoter = boterForSpiller.map((b) => (b.id === bot.id ? oppdatertBot : b))
             setBoterForSpiller(oppdaterteBoter)
             await toggleBoterBetalt([bot.id])
+            onBotOppdatert?.(oppdatertBot)
             visResultatAction(
                 !bot.erBetalt ? 'Markerte bot som betalt' : 'Markerte som ikke betalt',
                 AlertTypes.SUCCESS,
@@ -63,6 +70,18 @@ export const ListBoter = ({
             console.error(error)
             visResultatAction('Noe gikk galt, ble ikke markert', AlertTypes.ERROR)
         }
+    }
+
+    const handleBotOppdatert = (oppdatertBot: Bot) => {
+        setBoterForSpiller((forrige) => sorterBoter(forrige.map((b) => (b.id === oppdatertBot.id ? oppdatertBot : b))))
+        onBotOppdatert?.(oppdatertBot)
+        visResultatAction('Boten er oppdatert', AlertTypes.SUCCESS)
+    }
+
+    const handleBotSlettet = (botId: string) => {
+        setBoterForSpiller((forrige) => forrige.filter((b) => b.id !== botId))
+        onBotSlettet?.(botId)
+        visResultatAction('Boten er slettet', AlertTypes.SUCCESS)
     }
 
     return (
@@ -79,6 +98,7 @@ export const ListBoter = ({
                         erBetalt={false}
                         kanEndreStatus={erBotsjef}
                         onToggleBetalt={() => handleMarkerBetalt(bot)}
+                        onRediger={erBotsjef ? () => setBotSomRedigeres(bot) : undefined}
                     />
                 )
             })}
@@ -108,10 +128,20 @@ export const ListBoter = ({
                                 erBetalt={true}
                                 kanEndreStatus={erBotsjef}
                                 onToggleBetalt={() => handleMarkerBetalt(bot)}
+                                onRediger={erBotsjef ? () => setBotSomRedigeres(bot) : undefined}
                             />
                         )
                     })}
                 </div>
+            )}
+            {erBotsjef && (
+                <RedigerBotModal
+                    bot={botSomRedigeres}
+                    forseelser={forseelser}
+                    onClose={() => setBotSomRedigeres(null)}
+                    onBotOppdatert={handleBotOppdatert}
+                    onBotSlettet={handleBotSlettet}
+                />
             )}
         </div>
     )
