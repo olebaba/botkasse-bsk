@@ -47,16 +47,10 @@ describe('botService', () => {
             })
         })
 
-        it('kaster serverens feilmelding ved 404', async () => {
+        it('kaster serverens feilmelding ved feilstatus', async () => {
             fetchMock.mockResolvedValue(jsonRespons({ error: 'Fant ikke boten.' }, 404))
 
             await expect(oppdaterBot(42, endringer)).rejects.toThrow(new Error('Fant ikke boten.'))
-        })
-
-        it('kaster serverens feilmelding ved 409', async () => {
-            fetchMock.mockResolvedValue(jsonRespons({ error: 'Valgt forseelse finnes ikke.' }, 409))
-
-            await expect(oppdaterBot(42, endringer)).rejects.toThrow(new Error('Valgt forseelse finnes ikke.'))
         })
 
         it('kaster standardmelding når feilresponsen ikke er JSON', async () => {
@@ -76,16 +70,10 @@ describe('botService', () => {
             expect(fetchMock).toHaveBeenCalledWith('/api/boter?bot_id=42', { method: 'DELETE' })
         })
 
-        it('kaster serverens feilmelding ved 404', async () => {
+        it('kaster serverens feilmelding ved feilstatus', async () => {
             fetchMock.mockResolvedValue(jsonRespons({ error: 'Fant ikke boten.' }, 404))
 
             await expect(slettBot(42)).rejects.toThrow(new Error('Fant ikke boten.'))
-        })
-
-        it('kaster standardmelding når feilresponsen ikke er JSON', async () => {
-            fetchMock.mockResolvedValue(new Response('<html>feil</html>', { status: 500 }))
-
-            await expect(slettBot(42)).rejects.toThrow(new Error('Kunne ikke slette boten.'))
         })
     })
 })

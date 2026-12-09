@@ -6,7 +6,7 @@ import { oppdaterBot, slettBot } from '@/lib/botService.ts'
 import { validerBotOppdatering } from '@/lib/botValidering.ts'
 
 type Props = {
-    bot: Bot | null
+    bot: Bot
     forseelser: Forseelse[]
     onBotOppdatert: (bot: Bot) => void
     onBotSlettet: (botId: string) => void
@@ -16,30 +16,15 @@ type Props = {
 const tilFeilmelding = (error: unknown) =>
     error instanceof Error ? error.message : 'Noe gikk galt, prøv igjen senere.'
 
-const formaterDato = (bot: Bot | null) => (bot ? dayjs(bot.dato).format('YYYY-MM-DD') : '')
-
 export const useBotRedigering = ({ bot, forseelser, onBotOppdatert, onBotSlettet, onLukk }: Props) => {
-    const [forseelseId, setForseelseId] = useState(bot ? String(bot.forseelseId) : '')
-    const [belop, setBelop] = useState(bot ? String(bot.belop) : '')
-    const [dato, setDato] = useState(() => formaterDato(bot))
-    const [kommentar, setKommentar] = useState(bot?.kommentar ?? '')
-    const [erBetalt, setErBetalt] = useState(Boolean(bot?.erBetalt))
+    const [forseelseId, setForseelseId] = useState(String(bot.forseelseId))
+    const [belop, setBelop] = useState(String(bot.belop))
+    const [dato, setDato] = useState(() => dayjs(bot.dato).format('YYYY-MM-DD'))
+    const [kommentar, setKommentar] = useState(bot.kommentar ?? '')
+    const [erBetalt, setErBetalt] = useState(Boolean(bot.erBetalt))
     const [lagrer, setLagrer] = useState(false)
     const [visSlettBekreftelse, setVisSlettBekreftelse] = useState(false)
     const [feilmelding, setFeilmelding] = useState<string | null>(null)
-
-    // Synkroniser skjemafelt når en annen bot åpnes for redigering
-    const [forrigeBot, setForrigeBot] = useState(bot)
-    if (bot !== forrigeBot) {
-        setForrigeBot(bot)
-        setForseelseId(bot ? String(bot.forseelseId) : '')
-        setBelop(bot ? String(bot.belop) : '')
-        setDato(formaterDato(bot))
-        setKommentar(bot?.kommentar ?? '')
-        setErBetalt(Boolean(bot?.erBetalt))
-        setVisSlettBekreftelse(false)
-        setFeilmelding(null)
-    }
 
     const velgForseelse = (nyForseelseId: string) => {
         setForseelseId(nyForseelseId)
@@ -51,7 +36,7 @@ export const useBotRedigering = ({ bot, forseelser, onBotOppdatert, onBotSlettet
 
     const handleLagre = async (e?: React.FormEvent) => {
         e?.preventDefault()
-        if (!bot) return
+        if (lagrer || visSlettBekreftelse) return
 
         const resultat = validerBotOppdatering({
             botId: Number(bot.id),
@@ -82,7 +67,7 @@ export const useBotRedigering = ({ bot, forseelser, onBotOppdatert, onBotSlettet
     }
 
     const handleSlett = async () => {
-        if (!bot) return
+        if (lagrer) return
 
         setLagrer(true)
         setFeilmelding(null)

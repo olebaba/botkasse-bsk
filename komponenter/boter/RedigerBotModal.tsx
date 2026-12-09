@@ -11,7 +11,7 @@ import { useBotRedigering } from '@/hooks/useBotRedigering.ts'
 import { MAKS_KOMMENTAR_LENGDE } from '@/lib/botValidering.ts'
 
 interface RedigerBotModalProps {
-    bot: Bot | null
+    bot: Bot
     forseelser: Forseelse[]
     onClose: () => void
     onBotOppdatert: (bot: Bot) => void
@@ -44,8 +44,14 @@ const RedigerBotModal = ({ bot, forseelser, onClose, onBotOppdatert, onBotSlette
         onLukk: onClose,
     })
 
+    const lukkHvisLedig = () => {
+        if (!lagrer) {
+            onClose()
+        }
+    }
+
     return (
-        <EnkelModal apen={bot !== null} onClose={onClose} tittel="Rediger bot">
+        <EnkelModal apen={true} onClose={lukkHvisLedig} tittel="Rediger bot">
             <form onSubmit={handleLagre} className="space-y-4">
                 <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1" htmlFor="rediger-bot-forseelse">

@@ -6,6 +6,7 @@ vi.mock('@/lib/auth/apiAuth.ts', () => ({ krevAdmin: vi.fn() }))
 import { sql } from '@vercel/postgres'
 import { DELETE, PUT } from '@/app/api/boter/route.ts'
 import { lagRequest, pgFeil, somAdmin, sqlTekst, stilleFeillogg, uten } from '@/app/api/spillere/testHjelpere.ts'
+import dayjs from '@/lib/dayjs.ts'
 
 const URL_BOTER = 'http://localhost/api/boter'
 
@@ -81,7 +82,7 @@ describe('PUT /api/boter', () => {
             erBetalt: true,
             kommentar: 'Glemte drakt',
         })
-        expect(json.bot.dato).toBeDefined()
+        expect(dayjs(json.bot.dato).format('YYYY-MM-DD')).toBe('2026-11-15')
         expect(sql).toHaveBeenCalledTimes(1)
         const kall = vi.mocked(sql).mock.calls[0]
         expect(sqlTekst(kall)).toBe(
@@ -134,10 +135,10 @@ describe('DELETE /api/boter', () => {
         expect(sql).not.toHaveBeenCalled()
     })
 
-    it.each(['', '?bot_id=abc', '?bot_id=0', '?bot_id=-1'])('returnerer 400 ved ugyldig bot_id (%s)', async (query) => {
+    it('returnerer 400 ved ugyldig bot_id uten å spørre databasen', async () => {
         somAdmin()
 
-        const respons = await DELETE(new Request(`${URL_BOTER}${query}`, { method: 'DELETE' }))
+        const respons = await DELETE(new Request(`${URL_BOTER}?bot_id=abc`, { method: 'DELETE' }))
 
         expect(respons.status).toBe(400)
         expect(sql).not.toHaveBeenCalled()

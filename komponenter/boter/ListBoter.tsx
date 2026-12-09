@@ -134,8 +134,9 @@ export const ListBoter = ({
                     })}
                 </div>
             )}
-            {erBotsjef && (
+            {erBotsjef && botSomRedigeres && (
                 <RedigerBotModal
+                    key={botSomRedigeres.id}
                     bot={botSomRedigeres}
                     forseelser={forseelser}
                     onClose={() => setBotSomRedigeres(null)}

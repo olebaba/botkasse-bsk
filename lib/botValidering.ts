@@ -1,8 +1,8 @@
 import dayjs from '@/lib/dayjs.ts'
 import type { Valideringsresultat } from '@/lib/spillerValidering.ts'
 
-export const MAKS_ID = 2147483647
-export const MAKS_BELOP = 2147483647
+const MAKS_ID = 2147483647
+const MAKS_BELOP = 2147483647
 export const MAKS_KOMMENTAR_LENGDE = 500
 
 const UGYLDIG_FORESPORSEL = 'Ugyldig forespørsel.'
@@ -21,16 +21,16 @@ const validerPositivtHeltall = (verdi: unknown, maks: number, feil: string): Val
     return { ok: false, feil }
 }
 
-export const validerBotId = (verdi: unknown): Valideringsresultat<number> =>
+const validerBotId = (verdi: unknown): Valideringsresultat<number> =>
     validerPositivtHeltall(verdi, MAKS_ID, BOT_ID_FEIL)
 
-export const validerForseelseId = (verdi: unknown): Valideringsresultat<number> =>
+const validerForseelseId = (verdi: unknown): Valideringsresultat<number> =>
     validerPositivtHeltall(verdi, MAKS_ID, FORSEELSE_ID_FEIL)
 
-export const validerBelop = (verdi: unknown): Valideringsresultat<number> =>
+const validerBelop = (verdi: unknown): Valideringsresultat<number> =>
     validerPositivtHeltall(verdi, MAKS_BELOP, BELOP_FEIL)
 
-export const validerDato = (verdi: unknown): Valideringsresultat<string> => {
+const validerDato = (verdi: unknown): Valideringsresultat<string> => {
     if (typeof verdi !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(verdi)) {
         return { ok: false, feil: DATO_FEIL }
     }
@@ -41,7 +41,7 @@ export const validerDato = (verdi: unknown): Valideringsresultat<string> => {
     return { ok: true, verdi }
 }
 
-export const validerKommentar = (verdi: unknown): Valideringsresultat<string | null> => {
+const validerKommentar = (verdi: unknown): Valideringsresultat<string | null> => {
     if (verdi === undefined || verdi === null) {
         return { ok: true, verdi: null }
     }
@@ -58,7 +58,7 @@ export const validerKommentar = (verdi: unknown): Valideringsresultat<string | n
     return { ok: true, verdi: trimmet }
 }
 
-export const validerErBetalt = (verdi: unknown): Valideringsresultat<boolean> =>
+const validerErBetalt = (verdi: unknown): Valideringsresultat<boolean> =>
     typeof verdi === 'boolean' ? { ok: true, verdi } : { ok: false, feil: 'Betalt-status må være sann eller usann.' }
 
 export type BotOppdatering = {

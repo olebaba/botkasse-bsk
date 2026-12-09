@@ -9,7 +9,7 @@ interface BotRow {
     id: number
     spiller_id: number
     beløp: number | string
-    dato: string
+    dato: string | Date
     forseelse_id: number
     er_betalt: boolean
     kommentar: string | null
