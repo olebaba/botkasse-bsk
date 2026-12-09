@@ -1,14 +1,10 @@
 import { expect, test } from '@playwright/test'
-import { settTestRolle } from './hjelpere/auth.ts'
-import { settOppApiMock } from './hjelpere/apiMock.ts'
+import { forventOverskrift, forventTekst, klikkKnapp, lastSide } from './hjelpere/side.ts'
 
 test.describe('Botsjef-flyter', () => {
     test('legger til bot for flere spillere og dobler beløp på kampdag', async ({ page, context }) => {
-        await settTestRolle(context, 'admin')
-        const api = await settOppApiMock(page)
-
-        await page.goto('/boter/sjef')
-        await expect(page.getByRole('heading', { name: 'Legg til bot for spillere' })).toBeVisible()
+        const api = await lastSide(page, context, '/boter/sjef', 'admin')
+        await forventOverskrift(page, 'Legg til bot for spillere')
 
         const spillerInput = page.getByPlaceholder('Søk og legg til spiller...')
         await spillerInput.click()
@@ -16,7 +12,7 @@ test.describe('Botsjef-flyter', () => {
 
         await spillerInput.click()
         await page.getByText('Kari Hansen').first().click()
-        await expect(page.getByText('Velg spillere (2 valgt)')).toBeVisible()
+        await forventTekst(page, 'Velg spillere (2 valgt)')
 
         await page.locator('#forseelse').selectOption('2')
         await expect(page.locator('#beløp')).toHaveValue('100.0')
@@ -25,25 +21,22 @@ test.describe('Botsjef-flyter', () => {
         await expect(page.locator('#beløp')).toHaveValue('200.0')
 
         await page.locator('#kommentar').fill('Glemte drakt på kamp')
-        await page.getByRole('button', { name: 'Legg til 2 bøter' }).click()
+        await klikkKnapp(page, 'Legg til 2 bøter')
 
-        await expect(page.getByText('2 bøter lagt til!')).toBeVisible()
+        await forventTekst(page, '2 bøter lagt til!')
         expect(api.opprettedeBoter).toHaveLength(2)
         expect(api.opprettedeBoter.every((b) => b.beløp === 200 && b.forseelsesId === '2')).toBe(true)
     })
 
     test('legger til ny spiller uten reload og håndterer duplikat draktnummer (409)', async ({ page, context }) => {
-        await settTestRolle(context, 'admin')
-        await settOppApiMock(page)
-
-        await page.goto('/boter/sjef')
+        await lastSide(page, context, '/boter/sjef', 'admin')
 
         // Legg til ny spiller
         await page.locator('#nytt-draktnummer').fill('44')
         await page.locator('#ny-spiller-navn').fill('Per Ny')
-        await page.getByRole('button', { name: 'Legg til spiller' }).click()
+        await klikkKnapp(page, 'Legg til spiller')
 
-        await expect(page.getByText('Per Ny (#44) er lagt til!')).toBeVisible()
+        await forventTekst(page, 'Per Ny (#44) er lagt til!')
 
         // Verifiser at spilleren dukker opp i administrer-comboboxen uten reload
         const adminCombobox = page.getByPlaceholder('Søk etter spiller å redigere...')
@@ -53,16 +46,13 @@ test.describe('Botsjef-flyter', () => {
         // Duplikat draktnummer gir feilmelding
         await page.locator('#nytt-draktnummer').fill('7')
         await page.locator('#ny-spiller-navn').fill('Duplikat Spiller')
-        await page.getByRole('button', { name: 'Legg til spiller' }).click()
+        await klikkKnapp(page, 'Legg til spiller')
 
-        await expect(page.getByText('Draktnummeret er allerede i bruk.')).toBeVisible()
+        await forventTekst(page, 'Draktnummeret er allerede i bruk.')
     })
 
     test('oppdaterer og sletter spiller via Administrer spillere', async ({ page, context }) => {
-        await settTestRolle(context, 'admin')
-        await settOppApiMock(page)
-
-        await page.goto('/boter/sjef')
+        await lastSide(page, context, '/boter/sjef', 'admin')
 
         const adminCombobox = page.getByPlaceholder('Søk etter spiller å redigere...')
         await adminCombobox.click()
@@ -71,34 +61,28 @@ test.describe('Botsjef-flyter', () => {
         await page.locator('#rediger-spiller-navn').fill('Anders Berg-Oppdatert')
         await page.locator('#rediger-draktnummer').fill('23')
         await page.locator('#vis-spiller').uncheck()
-        await page.getByRole('button', { name: 'Lagre endringer' }).click()
+        await klikkKnapp(page, 'Lagre endringer')
 
-        await expect(
-            page.getByText('Anders Berg-Oppdatert har nå draktnummer #23. Alle bøter er flyttet.'),
-        ).toBeVisible()
+        await forventTekst(page, 'Anders Berg-Oppdatert har nå draktnummer #23. Alle bøter er flyttet.')
 
         // Slett spilleren via bekreftelsesmodal
-        await page.getByRole('button', { name: 'Slett spiller' }).click()
-        await expect(page.getByRole('heading', { name: 'Slett spiller' })).toBeVisible()
-        await page.getByRole('button', { name: 'Slett', exact: true }).click()
+        await klikkKnapp(page, 'Slett spiller')
+        await forventOverskrift(page, 'Slett spiller')
+        await klikkKnapp(page, 'Slett', { exact: true })
 
-        await expect(page.getByText('Anders Berg-Oppdatert er slettet.')).toBeVisible()
+        await forventTekst(page, 'Anders Berg-Oppdatert er slettet.')
     })
 
     test('markerer bot som betalt direkte fra forsiden', async ({ page, context }) => {
-        await settTestRolle(context, 'admin')
-        await settOppApiMock(page)
-
-        await page.goto('/')
+        await lastSide(page, context, '/', 'admin')
 
         // Ekspander Ola Nordmann (har ubetalt bot 101 på 150 kr med kommentar 'Rakk ikke bussen')
-        const olaHeader = page.getByRole('button', { name: /Ola Nordmann/ })
-        await olaHeader.click()
-        await expect(page.getByText('Rakk ikke bussen')).toBeVisible()
+        await klikkKnapp(page, /Ola Nordmann/)
+        await forventTekst(page, 'Rakk ikke bussen')
 
         // Marker boten som betalt
         await page.getByRole('button', { name: 'Sett betalt' }).first().click()
-        await expect(page.getByText('Markerte bot som betalt')).toBeVisible()
-        await expect(page.getByText('Vis betalte bøter (2)')).toBeVisible()
+        await forventTekst(page, 'Markerte bot som betalt')
+        await forventTekst(page, 'Vis betalte bøter (2)')
     })
 })

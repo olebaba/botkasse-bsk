@@ -1,54 +1,51 @@
 import { expect, test } from '@playwright/test'
-import { settTestRolle } from './hjelpere/auth.ts'
-import { settOppApiMock } from './hjelpere/apiMock.ts'
+import {
+    forventKnapp,
+    forventOverskrift,
+    forventOverskriftSkjult,
+    forventTekst,
+    klikkKnapp,
+    lastSide,
+} from './hjelpere/side.ts'
 import { FORVENTET_LAGKASSE, GJELDENDE_SESONG } from './hjelpere/testdata.ts'
 
 test.describe('Forsiden', () => {
     test('viser lagkassen og åpner og lukker utgifter-modalen', async ({ page, context }) => {
-        await settTestRolle(context, 'gjest')
-        await settOppApiMock(page)
+        await lastSide(page, context, '/', 'gjest')
 
-        await page.goto('/')
+        await forventTekst(page, 'Lagkassen')
+        await forventTekst(page, `${FORVENTET_LAGKASSE} kr`)
 
-        await expect(page.getByText('Lagkassen')).toBeVisible()
-        await expect(page.getByText(`${FORVENTET_LAGKASSE} kr`)).toBeVisible()
+        await klikkKnapp(page, 'Se utgifter')
+        await forventOverskrift(page, 'Utgifter fra botkassen')
+        await forventTekst(page, 'Pizza på lagfest')
+        await forventTekst(page, 'Drikke til julebord')
+        await forventTekst(page, 'Totalt brukt')
+        await forventTekst(page, '500 kr')
 
-        await page.getByRole('button', { name: 'Se utgifter' }).click()
-        await expect(page.getByRole('heading', { name: 'Utgifter fra botkassen' })).toBeVisible()
-        await expect(page.getByText('Pizza på lagfest')).toBeVisible()
-        await expect(page.getByText('Drikke til julebord')).toBeVisible()
-        await expect(page.getByText('Totalt brukt')).toBeVisible()
-        await expect(page.getByText('500 kr')).toBeVisible()
-
-        await page.getByRole('button', { name: 'Lukk' }).click()
-        await expect(page.getByRole('heading', { name: 'Utgifter fra botkassen' })).toBeHidden()
+        await klikkKnapp(page, 'Lukk')
+        await forventOverskriftSkjult(page, 'Utgifter fra botkassen')
     })
 
     test('filtrerer mellom gjeldende sesong og alle sesonger inkl. skjult spiller', async ({ page, context }) => {
-        await settTestRolle(context, 'gjest')
-        await settOppApiMock(page)
+        await lastSide(page, context, '/', 'gjest')
 
-        await page.goto('/')
+        await forventKnapp(page, `Gjeldende sesong ${GJELDENDE_SESONG}`)
+        await forventOverskrift(page, 'Ola Nordmann')
+        await forventOverskrift(page, 'Kari Hansen')
+        await forventOverskrift(page, 'Anders Berg')
+        await forventOverskriftSkjult(page, 'Skjult Spiller')
 
-        await expect(page.getByRole('button', { name: `Gjeldende sesong ${GJELDENDE_SESONG}` })).toBeVisible()
-        await expect(page.getByRole('heading', { name: 'Ola Nordmann' })).toBeVisible()
-        await expect(page.getByRole('heading', { name: 'Kari Hansen' })).toBeVisible()
-        await expect(page.getByRole('heading', { name: 'Anders Berg' })).toBeVisible()
-        await expect(page.getByRole('heading', { name: 'Skjult Spiller' })).toHaveCount(0)
+        await klikkKnapp(page, 'Alle sesonger')
+        await forventOverskrift(page, 'Skjult Spiller')
 
-        await page.getByRole('button', { name: 'Alle sesonger' }).click()
-        await expect(page.getByRole('heading', { name: 'Skjult Spiller' })).toBeVisible()
-
-        await page.getByRole('button', { name: `Gjeldende sesong ${GJELDENDE_SESONG}` }).click()
-        await expect(page.getByRole('heading', { name: 'Skjult Spiller' })).toHaveCount(0)
+        await klikkKnapp(page, `Gjeldende sesong ${GJELDENDE_SESONG}`)
+        await forventOverskriftSkjult(page, 'Skjult Spiller')
     })
 
     test('bytter sortering og snur sorteringsretning', async ({ page, context }) => {
-        await settTestRolle(context, 'gjest')
-        await settOppApiMock(page)
-
-        await page.goto('/')
-        await expect(page.getByRole('heading', { name: 'Kari Hansen' })).toBeVisible()
+        await lastSide(page, context, '/', 'gjest')
+        await forventOverskrift(page, 'Kari Hansen')
 
         const spillernavn = page.locator('h3')
 
@@ -60,8 +57,8 @@ test.describe('Forsiden', () => {
         await expect(spillernavn).toHaveText(['Anders Berg', 'Kari Hansen', 'Ola Nordmann'])
 
         // Snu retning til synkende: Ola, Kari, Anders
-        await page.getByRole('button', { name: '↑' }).click()
-        await expect(page.getByRole('button', { name: '↓' })).toBeVisible()
+        await klikkKnapp(page, '↑')
+        await forventKnapp(page, '↓')
         await expect(spillernavn).toHaveText(['Ola Nordmann', 'Kari Hansen', 'Anders Berg'])
 
         // Beløp som må betales (synkende): Ola (150) først
@@ -78,34 +75,27 @@ test.describe('Forsiden', () => {
     })
 
     test('ekspanderer spillerkort, viser bøter, sesongfilter og åpner Vipps-dialog', async ({ page, context }) => {
-        await settTestRolle(context, 'gjest')
-        await settOppApiMock(page)
+        await lastSide(page, context, '/', 'gjest')
 
-        await page.goto('/')
+        await klikkKnapp(page, /Ola Nordmann/)
 
-        const olaHeader = page.getByRole('button', { name: /Ola Nordmann/ })
-        await olaHeader.click()
-
-        await expect(page.getByText('Rakk ikke bussen')).toBeVisible()
-        await expect(page.getByText('Vis betalte bøter (1)')).toBeVisible()
+        await forventTekst(page, 'Rakk ikke bussen')
+        await forventTekst(page, 'Vis betalte bøter (1)')
         await expect(page.locator('#sesong-7')).toBeVisible()
 
         await page.locator('#sesong-7').selectOption('alle')
-        await expect(page.getByText('Statistikk for alle sesonger')).toBeVisible()
+        await forventTekst(page, 'Statistikk for alle sesonger')
 
-        await page.getByRole('button', { name: 'Betal bøter i Vipps' }).click()
-        await expect(page.getByRole('heading', { name: 'Betal bøter i vipps' })).toBeVisible()
+        await klikkKnapp(page, 'Betal bøter i Vipps')
+        await forventOverskrift(page, 'Betal bøter i vipps')
         await expect(page.getByText('150 kr', { exact: true }).last()).toBeVisible()
 
-        await page.getByRole('button', { name: 'Avbryt' }).click()
-        await expect(page.getByRole('heading', { name: 'Betal bøter i vipps' })).toBeHidden()
+        await klikkKnapp(page, 'Avbryt')
+        await forventOverskriftSkjult(page, 'Betal bøter i vipps')
     })
 
     test('innlogget bruker ser egen spiller prioritert øverst', async ({ page, context }) => {
-        await settTestRolle(context, 'bruker')
-        await settOppApiMock(page)
-
-        await page.goto('/')
+        await lastSide(page, context, '/', 'bruker')
         await expect(page.getByLabel('Din spiller').first()).toBeVisible()
 
         // Første h3 på siden er prioritert spiller (Ola Nordmann, spiller_id=7)
@@ -113,11 +103,8 @@ test.describe('Forsiden', () => {
     })
 
     test('gjest kan stjernemerke favorittspiller og beholde den øverst etter reload', async ({ page, context }) => {
-        await settTestRolle(context, 'gjest')
-        await settOppApiMock(page)
-
-        await page.goto('/')
-        await expect(page.getByRole('heading', { name: 'Anders Berg' })).toBeVisible()
+        await lastSide(page, context, '/', 'gjest')
+        await forventOverskrift(page, 'Anders Berg')
 
         const andersKort = page.getByRole('button', { name: /Anders Berg/ })
         await andersKort.getByRole('button', { name: 'Legg til som favoritt' }).click()

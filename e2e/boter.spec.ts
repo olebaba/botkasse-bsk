@@ -1,32 +1,28 @@
-import { expect, test } from '@playwright/test'
-import { settTestRolle } from './hjelpere/auth.ts'
-import { settOppApiMock } from './hjelpere/apiMock.ts'
+import { test } from '@playwright/test'
+import { forventOverskrift, forventOverskriftSkjult, forventTekst, klikkKnapp, lastSide } from './hjelpere/side.ts'
 import { GJELDENDE_SESONG } from './hjelpere/testdata.ts'
 
 test.describe('Bøtesatser-siden', () => {
     test('viser bøtesatser, regelboks, kontaktinfo, statistikk og utgifter-modal', async ({ page, context }) => {
-        await settTestRolle(context, 'gjest')
-        await settOppApiMock(page)
+        await lastSide(page, context, '/boter', 'gjest')
 
-        await page.goto('/boter')
-
-        await expect(page.getByRole('heading', { name: `Bøtesatser for ${GJELDENDE_SESONG}` })).toBeVisible()
-        await expect(page.getByText('Beløpene dobles på kampdager')).toBeVisible()
-        await expect(page.getByRole('heading', { name: 'For sent til trening' })).toBeVisible()
-        await expect(page.getByRole('heading', { name: 'Glemte drakt' })).toBeVisible()
-        await expect(page.getByRole('heading', { name: 'Mobil i garderoben' })).toBeVisible()
+        await forventOverskrift(page, `Bøtesatser for ${GJELDENDE_SESONG}`)
+        await forventTekst(page, 'Beløpene dobles på kampdager')
+        await forventOverskrift(page, 'For sent til trening')
+        await forventOverskrift(page, 'Glemte drakt')
+        await forventOverskrift(page, 'Mobil i garderoben')
 
         // Ekspander forseelse for å se beskrivelse og statistikk
         await page.getByRole('heading', { name: 'Glemte drakt' }).click()
-        await expect(page.getByText('Møte opp uten kampdrakt')).toBeVisible()
-        await expect(page.getByRole('heading', { name: 'Statistikk' })).toBeVisible()
-        await expect(page.getByText('Ola Nordmann')).toBeVisible()
+        await forventTekst(page, 'Møte opp uten kampdrakt')
+        await forventOverskrift(page, 'Statistikk')
+        await forventTekst(page, 'Ola Nordmann')
 
         // Åpne og lukk utgifter-modal
-        await page.getByRole('button', { name: /Se hva botkassen er brukt til/ }).click()
-        await expect(page.getByRole('heading', { name: 'Utgifter fra botkassen' })).toBeVisible()
-        await expect(page.getByText('Pizza på lagfest')).toBeVisible()
-        await page.getByRole('button', { name: 'Lukk' }).click()
-        await expect(page.getByRole('heading', { name: 'Utgifter fra botkassen' })).toBeHidden()
+        await klikkKnapp(page, /Se hva botkassen er brukt til/)
+        await forventOverskrift(page, 'Utgifter fra botkassen')
+        await forventTekst(page, 'Pizza på lagfest')
+        await klikkKnapp(page, 'Lukk')
+        await forventOverskriftSkjult(page, 'Utgifter fra botkassen')
     })
 })
