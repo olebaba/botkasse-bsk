@@ -93,9 +93,60 @@ export const behandleBrukerProfilRute = (
     return null
 }
 
-export const behandleBoterRute = (route: Route, path: string, kontroller: ApiMockKontroller) => {
+export const behandleBoterRute = (route: Route, url: URL, kontroller: ApiMockKontroller) => {
     const request = route.request()
     const method = request.method()
+    const path = url.pathname
+
+    if (path === '/api/boter') {
+        if (method === 'PUT') {
+            const body = request.postDataJSON() as {
+                botId: number
+                forseelseId: number
+                belop: number
+                dato: string
+                kommentar: string | null
+                erBetalt: boolean
+            }
+            let oppdatertBot = null
+            for (const spiller of kontroller.spillere) {
+                spiller.boter = spiller.boter.map((bot) => {
+                    if (bot.id === String(body.botId)) {
+                        oppdatertBot = {
+                            ...bot,
+                            forseelseId: String(body.forseelseId),
+                            belop: body.belop,
+                            dato: body.dato,
+                            kommentar: body.kommentar ?? undefined,
+                            erBetalt: body.erBetalt,
+                        }
+                        return oppdatertBot
+                    }
+                    return bot
+                })
+            }
+            if (!oppdatertBot) {
+                return jsonSvar(route, { error: 'Fant ikke boten.' }, 404)
+            }
+            return jsonSvar(route, { bot: oppdatertBot })
+        }
+
+        if (method === 'DELETE') {
+            const botId = url.searchParams.get('bot_id')
+            let slettet = false
+            kontroller.spillere.forEach((spiller) => {
+                const forAntall = spiller.boter.length
+                spiller.boter = spiller.boter.filter((bot) => bot.id !== botId)
+                if (spiller.boter.length < forAntall) {
+                    slettet = true
+                }
+            })
+            if (!slettet) {
+                return jsonSvar(route, { error: 'Fant ikke boten.' }, 404)
+            }
+            return jsonSvar(route, { message: 'Bot slettet.' })
+        }
+    }
 
     if (path === '/api/boter/typer' && method === 'GET') {
         return jsonSvar(route, kontroller.forseelser)

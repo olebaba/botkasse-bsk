@@ -73,16 +73,35 @@ test.describe('Botsjef-flyter', () => {
         await forventTekst(page, 'Anders Berg-Oppdatert er slettet.')
     })
 
-    test('markerer bot som betalt direkte fra forsiden', async ({ page, context }) => {
+    test('markerer bot som betalt, redigerer og sletter bot direkte fra forsiden', async ({ page, context }) => {
         await lastSide(page, context, '/', 'admin')
 
         // Ekspander Ola Nordmann (har ubetalt bot 101 på 150 kr med kommentar 'Rakk ikke bussen')
         await klikkKnapp(page, /Ola Nordmann/)
         await forventTekst(page, 'Rakk ikke bussen')
 
+        // Rediger boten
+        await page.getByRole('button', { name: 'Rediger' }).first().click()
+        await forventOverskrift(page, 'Rediger bot')
+        await page.locator('#rediger-bot-belop').fill('250')
+        await page.locator('#rediger-bot-kommentar').fill('Oppdatert kommentar')
+        await klikkKnapp(page, 'Lagre', { exact: true })
+
+        await forventTekst(page, 'Boten er oppdatert')
+        await forventTekst(page, '250 kr')
+        await forventTekst(page, 'Oppdatert kommentar')
+
         // Marker boten som betalt
         await page.getByRole('button', { name: 'Sett betalt' }).first().click()
         await forventTekst(page, 'Markerte bot som betalt')
         await forventTekst(page, 'Vis betalte bøter (2)')
+
+        // Åpne betalte bøter og slett boten
+        await klikkKnapp(page, 'Vis betalte bøter (2)')
+        await page.getByRole('button', { name: 'Rediger' }).first().click()
+        await klikkKnapp(page, 'Slett bot')
+        await klikkKnapp(page, 'Bekreft sletting')
+
+        await forventTekst(page, 'Boten er slettet')
     })
 })

@@ -74,8 +74,8 @@ export const settOppApiMock = async (page: Page, valg: ApiMockValg = {}): Promis
             if (svar) return svar
         }
 
-        if (path.startsWith('/api/boter/')) {
-            const svar = behandleBoterRute(route, path, kontroller)
+        if (path === '/api/boter' || path.startsWith('/api/boter/')) {
+            const svar = behandleBoterRute(route, url, kontroller)
             if (svar) return svar
         }
 
