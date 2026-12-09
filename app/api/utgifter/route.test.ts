@@ -27,14 +27,14 @@ describe('GET /api/utgifter', () => {
     it('returnerer utgifter med beløp som heltall', async () => {
         vi.mocked(krevInnlogget).mockResolvedValue({ user: { id: '1', type: 'bruker' } as never })
         vi.mocked(sql).mockResolvedValueOnce({
-            rows: [{ utgift: 'Baller', beløp: '150.00', dato: '2026-11-01' }],
+            rows: [{ id: 1, utgift: 'Baller', beløp: '150.00', dato: '2026-11-01' }],
             rowCount: 1,
         } as never)
 
         const respons = await GET()
 
         expect(respons.status).toBe(200)
-        expect(await respons.json()).toEqual([{ utgift: 'Baller', beløp: 150, dato: '2026-11-01' }])
+        expect(await respons.json()).toEqual([{ id: 1, utgift: 'Baller', beløp: 150, dato: '2026-11-01' }])
         expect(sql).toHaveBeenCalledTimes(1)
     })
 
