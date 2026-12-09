@@ -1,6 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import dayjs from './dayjs'
-import { fjernSpillerFraListe, leggTilSpillerIListe, oppdaterSpillerIListe } from './spillerListe'
+import {
+    fjernBotFraSpillere,
+    fjernSpillerFraListe,
+    leggTilSpillerIListe,
+    oppdaterBotISpillere,
+    oppdaterSpillerIListe,
+} from './spillerListe'
 import type { Spiller } from '@/lib/spillereService.ts'
 import type { Bot } from '@/app/api/boter/[spiller_id]/route.ts'
 
@@ -143,5 +149,50 @@ describe('fjernSpillerFraListe', () => {
         const spillere = [lagTestSpiller('1', 'Ola')]
 
         expect(fjernSpillerFraListe(spillere, '99')).toEqual(spillere)
+    })
+})
+
+describe('oppdaterBotISpillere', () => {
+    it('oppdaterer matchende bot uten å mutere input eller andre spillere', () => {
+        const bot1 = lagTestBot('b1', '1', 100)
+        const bot2 = lagTestBot('b2', '1', 50)
+        const spillere = [lagTestSpiller('1', 'Ola', [bot1, bot2]), lagTestSpiller('2', 'Kari')]
+        const oppdatertBot: Bot = { ...bot1, belop: 200, erBetalt: true, kommentar: 'Endret' }
+
+        const resultat = oppdaterBotISpillere(spillere, oppdatertBot)
+
+        expect(resultat[0].boter).toEqual([oppdatertBot, bot2])
+        expect(resultat[1]).toBe(spillere[1])
+        expect(spillere[0].boter[0]).toBe(bot1)
+    })
+
+    it('beholder referanser når bot-id ikke finnes', () => {
+        const spillere = [lagTestSpiller('1', 'Ola', [lagTestBot('b1', '1', 100)])]
+
+        const resultat = oppdaterBotISpillere(spillere, lagTestBot('ukjent', '1', 50))
+
+        expect(resultat[0]).toBe(spillere[0])
+    })
+})
+
+describe('fjernBotFraSpillere', () => {
+    it('fjerner boten fra riktig spiller uten å mutere input eller andre spillere', () => {
+        const bot1 = lagTestBot('b1', '1', 100)
+        const bot2 = lagTestBot('b2', '1', 50)
+        const spillere = [lagTestSpiller('1', 'Ola', [bot1, bot2]), lagTestSpiller('2', 'Kari')]
+
+        const resultat = fjernBotFraSpillere(spillere, 'b1')
+
+        expect(resultat[0].boter).toEqual([bot2])
+        expect(resultat[1]).toBe(spillere[1])
+        expect(spillere[0].boter).toHaveLength(2)
+    })
+
+    it('beholder referanser når bot-id ikke finnes', () => {
+        const spillere = [lagTestSpiller('1', 'Ola', [lagTestBot('b1', '1', 100)])]
+
+        const resultat = fjernBotFraSpillere(spillere, 'ukjent')
+
+        expect(resultat[0]).toBe(spillere[0])
     })
 })
