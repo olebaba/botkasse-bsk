@@ -51,8 +51,8 @@ export const validateRequest = cache(async (): Promise<{ user: User | null; sess
             const sessionCookie = lucia.createBlankSessionCookie()
             cookieStore.set(sessionCookie.name, sessionCookie.value, sessionCookie.attributes)
         }
-    } catch (e) {
-        console.error(e)
+    } catch {
+        // Next.js tillater ikke å sette cookies under rendering av Server Components
     }
 
     return {
