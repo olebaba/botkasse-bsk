@@ -1,5 +1,6 @@
 import type { Page, Route } from '@playwright/test'
 import {
+    TEST_DATO,
     lagTestForseelser,
     lagTestSpillere,
     lagTestUtgifter,
@@ -37,6 +38,8 @@ const jsonSvar = (route: Route, body: unknown, status = 200) =>
     })
 
 export const settOppApiMock = async (page: Page, valg: ApiMockValg = {}): Promise<ApiMockKontroller> => {
+    await page.clock.install({ time: new Date(TEST_DATO) })
+
     const kontroller: ApiMockKontroller = {
         spillere: valg.spillere ?? lagTestSpillere(),
         forseelser: valg.forseelser ?? lagTestForseelser(),

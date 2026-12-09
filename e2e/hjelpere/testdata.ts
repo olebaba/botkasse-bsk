@@ -31,25 +31,12 @@ export type TestUtgift = {
     dato: string
 }
 
-const formaterDato = (dato: Date) => {
-    const år = dato.getFullYear()
-    const måned = String(dato.getMonth() + 1).padStart(2, '0')
-    const dag = String(dato.getDate()).padStart(2, '0')
-    return `${år}-${måned}-${dag}`
-}
+export const TEST_DATO = '2026-03-15T12:00:00Z'
+export const GJELDENDE_SESONG = '2025/2026'
 
-const nå = new Date()
-const sesongStartÅr = nå.getMonth() < 7 ? nå.getFullYear() - 1 : nå.getFullYear()
-
-// Sørg for at «forrige måned» ligger i gjeldende sesong og før forrige måneds slutt
-const iDagDato = formaterDato(nå)
-const forrigeManedDato =
-    nå.getMonth() === 7
-        ? formaterDato(new Date(sesongStartÅr, 7, 1))
-        : formaterDato(new Date(nå.getFullYear(), nå.getMonth() - 1, 10))
-const forrigeSesongDato = formaterDato(new Date(sesongStartÅr, 5, 15))
-
-export const GJELDENDE_SESONG = `${sesongStartÅr}/${sesongStartÅr + 1}`
+const iDagDato = '2026-03-15'
+const forrigeManedDato = '2026-02-10'
+const forrigeSesongDato = '2025-06-15'
 
 export const lagTestForseelser = (): TestForseelse[] => [
     {

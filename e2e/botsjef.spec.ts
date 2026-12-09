@@ -48,7 +48,7 @@ test.describe('Botsjef-flyter', () => {
         // Verifiser at spilleren dukker opp i administrer-comboboxen uten reload
         const adminCombobox = page.getByPlaceholder('Søk etter spiller å redigere...')
         await adminCombobox.fill('Per Ny')
-        await expect(page.getByText('Per Ny').first()).toBeVisible()
+        await expect(page.getByRole('listitem').filter({ hasText: 'Per Ny' })).toBeVisible()
 
         // Duplikat draktnummer gir feilmelding
         await page.locator('#nytt-draktnummer').fill('7')

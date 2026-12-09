@@ -50,31 +50,31 @@ test.describe('Forsiden', () => {
         await page.goto('/')
         await expect(page.getByRole('heading', { name: 'Kari Hansen' })).toBeVisible()
 
-        const spillernavn = () => page.locator('h3').allTextContents()
+        const spillernavn = page.locator('h3')
 
         // Standard: total sum synkende (Kari 700, Ola 350, Anders 50)
-        expect(await spillernavn()).toEqual(['Kari Hansen', 'Ola Nordmann', 'Anders Berg'])
+        await expect(spillernavn).toHaveText(['Kari Hansen', 'Ola Nordmann', 'Anders Berg'])
 
         // Alfabetisk (stigende): Anders, Kari, Ola
         await page.locator('#sortering').selectOption('alfabetisk')
-        expect(await spillernavn()).toEqual(['Anders Berg', 'Kari Hansen', 'Ola Nordmann'])
+        await expect(spillernavn).toHaveText(['Anders Berg', 'Kari Hansen', 'Ola Nordmann'])
 
         // Snu retning til synkende: Ola, Kari, Anders
         await page.getByRole('button', { name: '↑' }).click()
         await expect(page.getByRole('button', { name: '↓' })).toBeVisible()
-        expect(await spillernavn()).toEqual(['Ola Nordmann', 'Kari Hansen', 'Anders Berg'])
+        await expect(spillernavn).toHaveText(['Ola Nordmann', 'Kari Hansen', 'Anders Berg'])
 
         // Beløp som må betales (synkende): Ola (150) først
         await page.locator('#sortering').selectOption('sumMaaBetales')
-        expect((await spillernavn())[0]).toBe('Ola Nordmann')
+        await expect(spillernavn.first()).toHaveText('Ola Nordmann')
 
         // Nye bøter denne måneden (synkende): Kari (400) først
         await page.locator('#sortering').selectOption('sumNyeBoter')
-        expect((await spillernavn())[0]).toBe('Kari Hansen')
+        await expect(spillernavn.first()).toHaveText('Kari Hansen')
 
         // Antall bøter (synkende): Anders (1) sist
         await page.locator('#sortering').selectOption('antall')
-        expect((await spillernavn())[2]).toBe('Anders Berg')
+        await expect(spillernavn.last()).toHaveText('Anders Berg')
     })
 
     test('ekspanderer spillerkort, viser bøter, sesongfilter og åpner Vipps-dialog', async ({ page, context }) => {

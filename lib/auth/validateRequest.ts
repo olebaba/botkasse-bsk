@@ -12,7 +12,7 @@ const E2E_BRUKERE: Record<'gjest' | 'bruker' | 'admin', User> = {
 }
 
 const erPlaywrightTestAuth = () =>
-    process.env.PLAYWRIGHT_TEST_AUTH === 'true' && process.env.VERCEL_ENV !== 'production'
+    process.env.PLAYWRIGHT_TEST_AUTH === 'true' && !process.env.VERCEL && !process.env.VERCEL_ENV
 
 export const validateRequest = cache(async (): Promise<{ user: User | null; session: Session | null }> => {
     const cookieStore = await cookies()

@@ -18,6 +18,7 @@ import { validateRequest } from '@/lib/auth/validateRequest.ts'
 beforeEach(() => {
     vi.clearAllMocks()
     delete process.env.PLAYWRIGHT_TEST_AUTH
+    delete process.env.VERCEL
     delete process.env.VERCEL_ENV
 })
 
@@ -49,9 +50,10 @@ describe('validateRequest', () => {
         expect(lucia.validateSession).not.toHaveBeenCalled()
     })
 
-    it('aktiverer aldri testmodus når VERCEL_ENV er production', async () => {
+    it('aktiverer aldri testmodus på Vercel (production eller preview)', async () => {
         process.env.PLAYWRIGHT_TEST_AUTH = 'true'
-        process.env.VERCEL_ENV = 'production'
+        process.env.VERCEL = '1'
+        process.env.VERCEL_ENV = 'preview'
         vi.mocked(cookies).mockResolvedValue({
             get: vi.fn((navn: string) => (navn === 'e2e_rolle' ? { value: 'admin' } : undefined)),
             set: vi.fn(),
