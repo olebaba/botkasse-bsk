@@ -19,5 +19,13 @@ export default defineConfig([
             'react-hooks/globals': 'warn',
         },
     },
-    globalIgnores(['.next/', 'out/', 'build/', 'node_modules/', 'next-env.d.ts']),
+    globalIgnores([
+        '.next/',
+        'out/',
+        'build/',
+        'node_modules/',
+        'next-env.d.ts',
+        'playwright-report/',
+        'test-results/',
+    ]),
 ])

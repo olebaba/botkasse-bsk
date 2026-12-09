@@ -3,8 +3,35 @@ import type { Session, User } from 'lucia'
 import { cookies } from 'next/headers'
 import { lucia } from '@/lib/auth/authConfig.ts'
 
+const E2E_ROLLE_COOKIE = 'e2e_rolle'
+
+const E2E_BRUKERE: Record<'gjest' | 'bruker' | 'admin', User> = {
+    gjest: { id: 'e2e-gjest', brukernavn: 'gjest', type: 'gjest', spiller_id: null },
+    bruker: { id: 'e2e-bruker', brukernavn: '91234567', type: 'bruker', spiller_id: '7' },
+    admin: { id: 'e2e-admin', brukernavn: '98765432', type: 'admin', spiller_id: '10' },
+}
+
+const erPlaywrightTestAuth = () =>
+    process.env.PLAYWRIGHT_TEST_AUTH === 'true' && !process.env.VERCEL && !process.env.VERCEL_ENV
+
 export const validateRequest = cache(async (): Promise<{ user: User | null; session: Session | null }> => {
     const cookieStore = await cookies()
+
+    if (erPlaywrightTestAuth()) {
+        const rolle = cookieStore.get(E2E_ROLLE_COOKIE)?.value
+        if (rolle === 'gjest' || rolle === 'bruker' || rolle === 'admin') {
+            const user = E2E_BRUKERE[rolle]
+            const session: Session = {
+                id: `e2e-session-${rolle}`,
+                userId: user.id,
+                fresh: false,
+                expiresAt: new Date(Date.now() + 60 * 60 * 1000),
+            }
+            return { user, session }
+        }
+        return { user: null, session: null }
+    }
+
     const sessionId = cookieStore.get(lucia.sessionCookieName)?.value ?? null
 
     if (!sessionId) {

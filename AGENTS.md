@@ -8,22 +8,25 @@ Stack: Next.js (App Router), TypeScript, Tailwind CSS og Postgres (Neon via `@ve
 
 Bruk IntelliJ MCP (`execute_run_configuration`) når det er tilgjengelig, se **`AGENTS-intellij.md`**. Ellers bun:
 
-| Oppgave | Kommando           |
-| ------- | ------------------ |
-| Format  | `bun run format`   |
-| Lint    | `bun run lint`     |
-| Tester  | `bun run test:run` |
-| Bygg    | `bun run build`    |
+| Oppgave    | Kommando              |
+| ---------- | --------------------- |
+| Format     | `bun run format`      |
+| Lint       | `bun run lint`        |
+| Tester     | `bun run test:run`    |
+| E2E-tester | `bun run test:e2e`    |
+| E2E UI     | `bun run test:e2e:ui` |
+| Bygg       | `bun run build`       |
 
-- Før commit må `format`, `lint`, `test:run` og `build` være grønne (CI kjører lint, test:run og build)
+- Før commit må `format`, `lint`, `test:run`, `build` og `test:e2e` være grønne (CI kjører lint, test:run, build og e2e)
 - Bruk `test:run`, ikke `test`. `test` starter Vitest i watch-modus og blir aldri ferdig
 - `format` kjører Prettier på hele repoet. Sjekk `git status` etterpå og tilbakestill filer du ikke jobber med
 
 ## Testing
 
-- Vitest (`*.test.ts`) ligger sammen med koden den tester. E2E og UI-tester er ikke satt opp
-- Legg til eller oppdater tester når domenelogikk eller API-ruter endres
-- Mocking av database, autentisering og `fetch`: se **`AGENTS-testing.md`**
+- Vitest (`*.test.ts`) ligger sammen med koden den tester
+- Playwright E2E-tester (`e2e/*.spec.ts`) dekker sentrale brukerflyter isolert fra Postgres (mocket API og test-auth)
+- Legg til eller oppdater tester når domenelogikk, API-ruter eller brukerflyter endres
+- Mocking av database, autentisering, `fetch` og E2E: se **`AGENTS-testing.md`**
 
 ## Struktur og mønstre
 

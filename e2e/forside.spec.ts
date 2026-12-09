@@ -1,0 +1,117 @@
+import { expect, test } from '@playwright/test'
+import {
+    forventKnapp,
+    forventOverskrift,
+    forventOverskriftSkjult,
+    forventTekst,
+    klikkKnapp,
+    lastSide,
+} from './hjelpere/side.ts'
+import { FORVENTET_LAGKASSE, GJELDENDE_SESONG } from './hjelpere/testdata.ts'
+
+test.describe('Forsiden', () => {
+    test('viser lagkassen og åpner og lukker utgifter-modalen', async ({ page, context }) => {
+        await lastSide(page, context, '/', 'gjest')
+
+        await forventTekst(page, 'Lagkassen')
+        await forventTekst(page, `${FORVENTET_LAGKASSE} kr`)
+
+        await klikkKnapp(page, 'Se utgifter')
+        await forventOverskrift(page, 'Utgifter fra botkassen')
+        await forventTekst(page, 'Pizza på lagfest')
+        await forventTekst(page, 'Drikke til julebord')
+        await forventTekst(page, 'Totalt brukt')
+        await forventTekst(page, '500 kr')
+
+        await klikkKnapp(page, 'Lukk')
+        await forventOverskriftSkjult(page, 'Utgifter fra botkassen')
+    })
+
+    test('filtrerer mellom gjeldende sesong og alle sesonger inkl. skjult spiller', async ({ page, context }) => {
+        await lastSide(page, context, '/', 'gjest')
+
+        await forventKnapp(page, `Gjeldende sesong ${GJELDENDE_SESONG}`)
+        await forventOverskrift(page, 'Ola Nordmann')
+        await forventOverskrift(page, 'Kari Hansen')
+        await forventOverskrift(page, 'Anders Berg')
+        await forventOverskriftSkjult(page, 'Skjult Spiller')
+
+        await klikkKnapp(page, 'Alle sesonger')
+        await forventOverskrift(page, 'Skjult Spiller')
+
+        await klikkKnapp(page, `Gjeldende sesong ${GJELDENDE_SESONG}`)
+        await forventOverskriftSkjult(page, 'Skjult Spiller')
+    })
+
+    test('bytter sortering og snur sorteringsretning', async ({ page, context }) => {
+        await lastSide(page, context, '/', 'gjest')
+        await forventOverskrift(page, 'Kari Hansen')
+
+        const spillernavn = page.locator('h3')
+
+        // Standard: total sum synkende (Kari 700, Ola 350, Anders 50)
+        await expect(spillernavn).toHaveText(['Kari Hansen', 'Ola Nordmann', 'Anders Berg'])
+
+        // Alfabetisk (stigende): Anders, Kari, Ola
+        await page.locator('#sortering').selectOption('alfabetisk')
+        await expect(spillernavn).toHaveText(['Anders Berg', 'Kari Hansen', 'Ola Nordmann'])
+
+        // Snu retning til synkende: Ola, Kari, Anders
+        await klikkKnapp(page, '↑')
+        await forventKnapp(page, '↓')
+        await expect(spillernavn).toHaveText(['Ola Nordmann', 'Kari Hansen', 'Anders Berg'])
+
+        // Beløp som må betales (synkende): Ola (150) først
+        await page.locator('#sortering').selectOption('sumMaaBetales')
+        await expect(spillernavn.first()).toHaveText('Ola Nordmann')
+
+        // Nye bøter denne måneden (synkende): Kari (400) først
+        await page.locator('#sortering').selectOption('sumNyeBoter')
+        await expect(spillernavn.first()).toHaveText('Kari Hansen')
+
+        // Antall bøter (synkende): Anders (1) sist
+        await page.locator('#sortering').selectOption('antall')
+        await expect(spillernavn.last()).toHaveText('Anders Berg')
+    })
+
+    test('ekspanderer spillerkort, viser bøter, sesongfilter og åpner Vipps-dialog', async ({ page, context }) => {
+        await lastSide(page, context, '/', 'gjest')
+
+        await klikkKnapp(page, /Ola Nordmann/)
+
+        await forventTekst(page, 'Rakk ikke bussen')
+        await forventTekst(page, 'Vis betalte bøter (1)')
+        await expect(page.locator('#sesong-7')).toBeVisible()
+
+        await page.locator('#sesong-7').selectOption('alle')
+        await forventTekst(page, 'Statistikk for alle sesonger')
+
+        await klikkKnapp(page, 'Betal bøter i Vipps')
+        await forventOverskrift(page, 'Betal bøter i vipps')
+        await expect(page.getByText('150 kr', { exact: true }).last()).toBeVisible()
+
+        await klikkKnapp(page, 'Avbryt')
+        await forventOverskriftSkjult(page, 'Betal bøter i vipps')
+    })
+
+    test('innlogget bruker ser egen spiller prioritert øverst', async ({ page, context }) => {
+        await lastSide(page, context, '/', 'bruker')
+        await expect(page.getByLabel('Din spiller').first()).toBeVisible()
+
+        // Første h3 på siden er prioritert spiller (Ola Nordmann, spiller_id=7)
+        await expect(page.locator('h3').first()).toHaveText('Ola Nordmann')
+    })
+
+    test('gjest kan stjernemerke favorittspiller og beholde den øverst etter reload', async ({ page, context }) => {
+        await lastSide(page, context, '/', 'gjest')
+        await forventOverskrift(page, 'Anders Berg')
+
+        const andersKort = page.getByRole('button', { name: /Anders Berg/ })
+        await andersKort.getByRole('button', { name: 'Legg til som favoritt' }).click()
+
+        await expect(page.locator('h3').first()).toHaveText('Anders Berg')
+
+        await page.reload()
+        await expect(page.locator('h3').first()).toHaveText('Anders Berg')
+    })
+})

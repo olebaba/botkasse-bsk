@@ -40,7 +40,7 @@ export const MinSideInfo = ({ brukerId, brukernavn, spillerInfo }: MinSideInfoPr
                         <Input tittel="Mobilnummer" placeholder={brukernavn} type="number" rediger={rediger} />
                         <div className="flex flex-wrap gap-2 mt-2">
                             {!rediger && <Knapp tekst="Endre info" onClick={() => setRediger(true)} />}
-                            {rediger && <Knapp tekst="Lagre endringer" />}
+                            {rediger && <Knapp type="submit" tekst="Lagre endringer" />}
                             {rediger && (
                                 <Knapp className="bg-red-500" tekst="Avbryt" onClick={() => setRediger(false)} />
                             )}

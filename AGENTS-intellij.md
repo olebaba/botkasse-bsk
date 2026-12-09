@@ -9,6 +9,7 @@ Bruk `execute_run_configuration` med `configurationName` lik script-navnet fra `
 | Oppgave      | configurationName |
 | ------------ | ----------------- |
 | Enhetstester | `test:run`        |
+| E2E-tester   | `test:e2e`        |
 | Format       | `format`          |
 | Lint         | `lint`            |
 | Bygg         | `build`           |
