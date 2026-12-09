@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import {
     forventKnapp,
+    forventKnappSkjult,
     forventOverskrift,
     forventOverskriftSkjult,
     forventTekst,
@@ -81,6 +82,7 @@ test.describe('Forsiden', () => {
 
         await forventTekst(page, 'Rakk ikke bussen')
         await forventTekst(page, 'Vis betalte bøter (1)')
+        await forventKnappSkjult(page, 'Rediger')
         await expect(page.locator('#sesong-7')).toBeVisible()
 
         await page.locator('#sesong-7').selectOption('alle')

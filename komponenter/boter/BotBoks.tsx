@@ -10,9 +10,18 @@ interface BotBoksProps {
     erBetalt: boolean
     kanEndreStatus: boolean
     onToggleBetalt?: () => void
+    onRediger?: () => void
 }
 
-const BotBoks: React.FC<BotBoksProps> = ({ bot, forseelse, dato, erBetalt, kanEndreStatus, onToggleBetalt }) => {
+const BotBoks: React.FC<BotBoksProps> = ({
+    bot,
+    forseelse,
+    dato,
+    erBetalt,
+    kanEndreStatus,
+    onToggleBetalt,
+    onRediger,
+}) => {
     const harKommentar = bot.kommentar && bot.kommentar.trim() !== ''
 
     return (
@@ -42,12 +51,13 @@ const BotBoks: React.FC<BotBoksProps> = ({ bot, forseelse, dato, erBetalt, kanEn
             )}
 
             {kanEndreStatus && (
-                <div className="pt-1">
+                <div className="pt-1 flex flex-wrap gap-2">
                     <Knapp
                         className={erBetalt ? 'bg-red-600 hover:bg-red-600' : 'bg-emerald-600 hover:bg-emerald-600'}
                         tekst={erBetalt ? 'Sett ubetalt' : 'Sett betalt'}
                         onClick={onToggleBetalt}
                     />
+                    {onRediger && <Knapp variant="secondary" tekst="Rediger" onClick={onRediger} />}
                 </div>
             )}
         </div>

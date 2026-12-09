@@ -63,4 +63,29 @@ describe('validateRequest', () => {
 
         expect(resultat).toEqual({ user: null, session: null })
     })
+
+    it('logger ikke feil når cookies.set kaster under rendering av Server Component', async () => {
+        const feillogg = vi.spyOn(console, 'error').mockImplementation(() => {})
+        const sett = vi.fn(() => {
+            throw new Error('Cookies can only be modified in a Server Action or Route Handler.')
+        })
+        vi.mocked(cookies).mockResolvedValue({
+            get: vi.fn().mockReturnValue({ value: 'sesjon-1' }),
+            set: sett,
+        } as never)
+        const user = { id: 'bruker-1', brukernavn: 'ola', type: 'admin', spiller_id: '7' }
+        const session = { id: 'sesjon-1', fresh: true }
+        vi.mocked(lucia.validateSession).mockResolvedValue({ user, session } as never)
+        vi.mocked(lucia.createSessionCookie).mockReturnValue({
+            name: 'auth_session',
+            value: 'sesjon-1',
+            attributes: { secure: true },
+        } as never)
+
+        const resultat = await validateRequest()
+
+        expect(resultat).toEqual({ user, session })
+        expect(feillogg).not.toHaveBeenCalled()
+        feillogg.mockRestore()
+    })
 })
