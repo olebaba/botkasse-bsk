@@ -66,6 +66,7 @@ Hooks viser tilbakemelding med `melding` og `AlertTypes` (se `hooks/useBotSkjema
 - Egen branch per endring, aldri direkte på `main`
 - Commit-meldinger: én kort linje på norsk, uten punktum, prefiks eller issue-nummer
 - Opprett PR med `gh pr create` (GitHub MCP kan bare lese)
+- PR-beskrivelser: hold dem korte og konsise, uten unødvendige detaljer
 
 ## Sikkerhet
 
