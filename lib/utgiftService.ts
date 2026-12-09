@@ -1,4 +1,5 @@
 export type Utgift = {
+    id: number
     utgift: string
     beløp: number
     dato: string

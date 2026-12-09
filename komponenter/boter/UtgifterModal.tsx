@@ -35,11 +35,8 @@ const UtgifterModal = ({ apen, onClose, utgifter, laster, error }: UtgifterModal
         return (
             <>
                 <ul className="max-h-[60vh] overflow-y-auto divide-y divide-gray-200">
-                    {utgifter.map((utgift, index) => (
-                        <li
-                            key={`${utgift.dato}-${utgift.utgift}-${index}`}
-                            className="flex justify-between gap-4 py-3"
-                        >
+                    {utgifter.map((utgift) => (
+                        <li key={utgift.id} className="flex justify-between gap-4 py-3">
                             <div>
                                 <p className="text-gray-900">{utgift.utgift}</p>
                                 <p className="text-sm text-gray-500">{dayjs(utgift.dato).format('D. MMMM YYYY')}</p>

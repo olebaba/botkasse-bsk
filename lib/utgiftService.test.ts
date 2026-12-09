@@ -17,7 +17,7 @@ describe('utgiftService', () => {
 
     describe('hentUtgifter', () => {
         it('henter utgiftene fra /api/utgifter og returnerer dem', async () => {
-            const utgifter = [{ utgift: 'Baller', beløp: 150, dato: '2026-11-01' }]
+            const utgifter: Utgift[] = [{ id: 1, utgift: 'Baller', beløp: 150, dato: '2026-11-01' }]
             fetchMock.mockResolvedValue(jsonRespons(utgifter, 200))
 
             const resultat = await hentUtgifter()
@@ -43,9 +43,9 @@ describe('utgiftService', () => {
     describe('summerUtgifter', () => {
         it('summerer beløpene i alle utgiftene', () => {
             const utgifter: Utgift[] = [
-                { utgift: 'Baller', beløp: 150, dato: '2026-11-01' },
-                { utgift: 'Kaffe', beløp: 75, dato: '2026-11-05' },
-                { utgift: 'Premie', beløp: 300, dato: '2026-11-10' },
+                { id: 1, utgift: 'Baller', beløp: 150, dato: '2026-11-01' },
+                { id: 2, utgift: 'Kaffe', beløp: 75, dato: '2026-11-05' },
+                { id: 3, utgift: 'Premie', beløp: 300, dato: '2026-11-10' },
             ]
 
             expect(summerUtgifter(utgifter)).toBe(525)
