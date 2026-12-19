@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
+import { formaterBelop } from '@/lib/formaterBelop.ts'
 
 interface AnimertTellerProps {
     målVerdi: number
     laster: boolean
+    className?: string
 }
 
-const AnimertTeller = ({ målVerdi, laster }: AnimertTellerProps) => {
+const AnimertTeller = ({ målVerdi, laster, className = 'text-3xl font-bold text-green-600' }: AnimertTellerProps) => {
     const [visJavaScriptTeller, setVisJavaScriptTeller] = useState(false)
     const [jsVerdi, setJsVerdi] = useState(0)
 
@@ -48,16 +50,16 @@ const AnimertTeller = ({ målVerdi, laster }: AnimertTellerProps) => {
 
     if (laster) {
         // CSS-animasjon som starter umiddelbart
-        return <div className="text-3xl font-bold text-green-600 animert-tall-10000" />
+        return <div className={`${className} tabular-nums animert-tall-10000`} />
     }
 
     if (visJavaScriptTeller) {
         // JavaScript-animasjon som fortsetter sømløst
-        return <p className="text-3xl font-bold text-green-600">{jsVerdi} kr</p>
+        return <p className={`${className} tabular-nums`}>{formaterBelop(jsVerdi)}</p>
     }
 
     // Fallback
-    return <p className="text-3xl font-bold text-green-600">{målVerdi} kr</p>
+    return <p className={`${className} tabular-nums`}>{formaterBelop(målVerdi)}</p>
 }
 
 export default AnimertTeller
