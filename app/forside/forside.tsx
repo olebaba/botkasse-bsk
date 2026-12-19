@@ -1,7 +1,6 @@
 'use client'
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import SpillerBøter from '@/app/forside/spiller-bøter.tsx'
 import GjesteTilgangModal from '@/app/forside/components/GjesteTilgangModal.tsx'
 import AnimertTeller from '@/app/forside/components/AnimertTeller.tsx'
@@ -16,7 +15,6 @@ import UtgifterModal from '@/komponenter/boter/UtgifterModal.tsx'
 import { beregnSum } from '@/lib/botBeregning.ts'
 import { summerUtgifter } from '@/lib/utgiftService.ts'
 import { fjernBotFraSpillere, oppdaterBotISpillere } from '@/lib/spillerListe.ts'
-import new_release from '@/ikoner/new-release.svg'
 import type { User } from 'lucia'
 import type { ActionResult } from '@/lib/auth/authConfig.ts'
 import type { Spiller } from '@/lib/spillereService'
@@ -86,26 +84,42 @@ const Forside = ({ bruker, gjestebrukerAction }: ForsideProps) => {
 
             <Header size="large" text="BSK Botkasse" className="mb-6" />
 
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-4">
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <span className={`text-2xl ${lasterKasseBeregning ? 'animate-spin-cool' : ''}`}>💰</span>
-                        <p className="font-medium text-gray-900">Lagkassen</p>
-                    </div>
+            <section className="bg-slate-900 text-white rounded-2xl p-5 mb-6 border border-slate-800 shadow-sm">
+                <div className="flex items-start justify-between gap-4">
                     <div>
-                        <AnimertTeller målVerdi={kasseBeregning} laster={lasterKasseBeregning} />
+                        <p className="text-sm font-medium text-slate-300">Lagkassen</p>
+                        <div className="mt-1">
+                            <AnimertTeller
+                                målVerdi={kasseBeregning}
+                                laster={lasterKasseBeregning}
+                                className="text-3xl sm:text-4xl font-bold text-yellow-300 tracking-tight"
+                            />
+                        </div>
                     </div>
+                    <span
+                        aria-hidden="true"
+                        className={`text-2xl ${lasterKasseBeregning ? 'animate-spin-cool' : ''}`}
+                    >
+                        💰
+                    </span>
                 </div>
-                <div className="mt-1 text-right">
+
+                <div className="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center gap-3">
                     <button
                         type="button"
                         onClick={() => setVisUtgifter(true)}
-                        className="text-sm text-blue-600 hover:text-blue-800 hover:underline"
+                        className="inline-flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-medium px-3.5 py-2 transition-colors cursor-pointer"
                     >
                         Se utgifter
                     </button>
+                    <Link
+                        href="/boter"
+                        className="inline-flex items-center justify-center rounded-lg bg-yellow-300 hover:bg-yellow-400 text-slate-900 text-sm font-semibold px-3.5 py-2 transition-colors"
+                    >
+                        Se bøtesatser
+                    </Link>
                 </div>
-            </div>
+            </section>
 
             <UtgifterModal
                 apen={visUtgifter}
@@ -114,18 +128,6 @@ const Forside = ({ bruker, gjestebrukerAction }: ForsideProps) => {
                 laster={lasterUtgifter}
                 error={utgiftFeil}
             />
-
-            <div className="mb-6">
-                <Link
-                    href="/boter"
-                    className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-medium"
-                >
-                    <span>Se alle typer bøter</span>
-                    <div className="w-4 h-4 bg-blue-500 text-white rounded-full flex items-center justify-center animate-bounce">
-                        <Image alt="Nye bøter" src={new_release} className="w-2 h-2" />
-                    </div>
-                </Link>
-            </div>
 
             {prioritertSpiller && (
                 <div className="mb-6">
