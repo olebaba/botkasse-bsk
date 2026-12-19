@@ -88,7 +88,8 @@ test.describe('Botsjef-flyter', () => {
         await klikkKnapp(page, 'Lagre', { exact: true })
 
         await forventTekst(page, 'Boten er oppdatert')
-        await forventTekst(page, '250 kr')
+        await expect(page.getByRole('button', { name: /Ola Nordmann/ })).toContainText('250 kr')
+        await expect(page.getByText('250 kr', { exact: true }).last()).toBeVisible()
         await forventTekst(page, 'Oppdatert kommentar')
 
         // Marker boten som betalt

@@ -138,6 +138,7 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
     )
 
     const denneMaaneden = dayjs().format('MMMM')
+    const nesteMaaned = dayjs().startOf('month').add(1, 'month').format('MMMM')
 
     // lokal melding for å vise resultat fra child
     const [melding, setMelding] = useState<{ tekst: string; type: AlertTypes } | null>(null)
@@ -166,7 +167,7 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                 aria-expanded={merInfoOpen}
             >
                 <div className="flex flex-col md:flex-row md:items-center md:gap-4 flex-1">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                         <Header size="small" text={spiller.navn} as="h3" className="mb-0" />
                         {visSjerne && (
                             <>
@@ -186,25 +187,31 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                                 )}
                             </>
                         )}
+                        <span className="inline-flex items-baseline gap-1 px-2 py-0.5 rounded-full bg-white/80 border border-gray-200 whitespace-nowrap">
+                            <span className="text-xs font-semibold text-gray-800">{botStatistikk.sumAlle} kr</span>
+                            <span className="text-[11px] text-gray-500">
+                                {visAlleSesonger ? 'betalt alle sesonger' : 'betalt denne sesongen'}
+                            </span>
+                        </span>
                     </div>
-                    <div className="flex gap-2 mt-1 md:mt-0 md:ml-auto flex-1 md:flex-initial">
+                    <div className="grid grid-cols-2 gap-2 mt-2 md:mt-0 md:ml-auto md:w-[290px] lg:w-[320px] shrink-0">
                         <MetrikkBoks
                             verdi={botStatistikk.maaBetales}
-                            tekst="kr å betale"
-                            farge="red"
-                            className="flex-1"
+                            enhet="kr"
+                            tekst={`Frist 15. ${denneMaaneden}`}
+                            farge={botStatistikk.maaBetales > 0 ? 'red' : 'green'}
                         />
                         <MetrikkBoks
                             verdi={botStatistikk.nyeBoter}
-                            tekst={denneMaaneden}
-                            farge="blue"
-                            className="flex-1"
+                            enhet="kr"
+                            tekst={`Frist 15. ${nesteMaaned}`}
+                            farge={botStatistikk.nyeBoter > 0 ? 'blue' : 'gray'}
                         />
                     </div>
                 </div>
                 <Knapp
                     variant="secondary"
-                    className="text-xs px-2 py-1 mt-2 md:mt-0 md:ml-2"
+                    className="text-xs px-2 py-1 mt-2 md:mt-0 md:ml-2 md:w-32 shrink-0"
                     tekst={merInfoOpen ? 'Skjul' : 'Trykk for mer info'}
                 />
             </div>
