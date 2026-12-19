@@ -27,12 +27,14 @@ const BotBoks: React.FC<BotBoksProps> = ({
     return (
         <div className="bg-white rounded-lg border border-gray-200 shadow-xs p-4 flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
-                <div className="font-semibold text-xl leading-tight text-slate-900">{forseelse?.navn}</div>
+                <div className="font-semibold text-lg sm:text-xl leading-tight text-slate-900">{forseelse?.navn}</div>
                 <div className="text-xs text-slate-600 shrink-0">{dato}</div>
             </div>
 
             <div className="flex items-end justify-between">
-                <div className="text-blue-700 font-semibold text-2xl leading-none tracking-tight">{bot.belop} kr</div>
+                <div className="text-blue-700 font-semibold text-xl sm:text-2xl leading-none tracking-tight">
+                    {bot.belop} kr
+                </div>
                 <span
                     className={
                         erBetalt

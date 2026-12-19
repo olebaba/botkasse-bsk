@@ -18,11 +18,11 @@ const Header: React.FC<HeaderProps> = ({ size, text, className, as }) => {
             defaultTag = 'h3'
             break
         case 'medium':
-            headerClass = 'text-2xl font-bold'
+            headerClass = 'text-xl sm:text-2xl font-bold'
             defaultTag = 'h2'
             break
         case 'large':
-            headerClass = 'text-3xl font-extrabold'
+            headerClass = 'text-2xl sm:text-3xl font-extrabold'
             defaultTag = 'h1'
             break
         default:
