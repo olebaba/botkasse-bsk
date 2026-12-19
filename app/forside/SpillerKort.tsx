@@ -259,17 +259,26 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                         </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 flex-wrap mb-2">
-                        <span
-                            className={`text-sm font-semibold ${
-                                belopTilBetaling > 0 ? 'text-red-600' : 'text-green-600'
-                            }`}
-                        >
-                            {belopTilBetaling} kr å betale
-                        </span>
+                    <div
+                        className={`flex items-center justify-center gap-4 flex-wrap my-4 rounded-lg border px-4 py-3 ${
+                            belopTilBetaling > 0
+                                ? 'bg-linear-to-r from-red-50 to-orange-50 border-red-200'
+                                : 'bg-linear-to-r from-green-50 to-emerald-50 border-green-200'
+                        }`}
+                    >
+                        <div className="text-center">
+                            <div
+                                className={`text-xl sm:text-2xl font-bold whitespace-nowrap leading-tight ${
+                                    belopTilBetaling > 0 ? 'text-red-600' : 'text-green-600'
+                                }`}
+                            >
+                                {belopTilBetaling} kr
+                            </div>
+                            <div className="text-xs text-gray-600 leading-tight">Frist 15. {denneMaaneden}</div>
+                        </div>
                         <Knapp
                             variant="vipps"
-                            className="px-3 py-2"
+                            className="px-4 py-2 font-semibold shadow-xs"
                             onClick={handleVippsBetaling}
                             tekst="Betal bøter i Vipps"
                         />

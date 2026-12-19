@@ -107,7 +107,9 @@ test.describe('Forsiden', () => {
 
         await page.locator('#sesong-7').selectOption('alle')
         await forventTekst(page, 'Statistikk for alle sesonger')
-        await forventTekst(page, '150 kr å betale')
+        const betalingsBoks = page.getByRole('button', { name: 'Betal bøter i Vipps' }).locator('..')
+        await expect(betalingsBoks).toContainText('150 kr')
+        await expect(betalingsBoks).toContainText('Frist 15. mars')
 
         await klikkKnapp(page, 'Betal bøter i Vipps')
         await forventOverskrift(page, 'Betal bøter i vipps')
