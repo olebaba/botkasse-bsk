@@ -194,7 +194,7 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                         )}
                         <span className="inline-flex items-baseline gap-1 px-2 py-0.5 rounded-full bg-white/80 border border-gray-200 whitespace-nowrap">
                             <span className="text-xs font-semibold text-gray-800">{botStatistikk.sumAlle} kr</span>
-                            <span className="text-[11px] text-gray-500">
+                            <span className="text-xs text-gray-500">
                                 {visAlleSesonger ? 'betalt alle sesonger' : 'betalt denne sesongen'}
                             </span>
                         </span>
