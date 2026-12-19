@@ -34,7 +34,7 @@ const UtgifterModal = ({ apen, onClose, utgifter, laster, error }: UtgifterModal
 
         return (
             <>
-                <ul className="max-h-[60vh] overflow-y-auto divide-y divide-gray-200">
+                <ul className="max-h-[60dvh] overflow-y-auto divide-y divide-gray-200">
                     {utgifter.map((utgift) => (
                         <li key={utgift.id} className="flex justify-between gap-4 py-3">
                             <div>

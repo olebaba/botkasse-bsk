@@ -26,20 +26,20 @@ const BotBoks: React.FC<BotBoksProps> = ({
 
     return (
         <div className="bg-white rounded-lg border border-gray-200 shadow-xs p-4 flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-                <div className="font-semibold text-[20px] leading-tight text-slate-900">{forseelse?.navn}</div>
-                <div className="text-[14px] text-slate-600">{dato}</div>
+            <div className="flex items-center justify-between gap-2">
+                <div className="font-semibold text-lg sm:text-xl leading-tight text-slate-900">{forseelse?.navn}</div>
+                <div className="text-xs text-slate-600 shrink-0">{dato}</div>
             </div>
 
             <div className="flex items-end justify-between">
-                <div className="text-blue-700 font-semibold text-[28px] leading-none tracking-tight">
+                <div className="text-blue-700 font-semibold text-xl sm:text-2xl leading-none tracking-tight">
                     {bot.belop} kr
                 </div>
                 <span
                     className={
                         erBetalt
-                            ? 'inline-flex items-center rounded-full px-3 py-1 text-[13px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : 'inline-flex items-center rounded-full px-3 py-1 text-[13px] font-semibold bg-red-50 text-red-700 border border-red-200'
+                            ? 'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            : 'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold bg-red-50 text-red-700 border border-red-200'
                     }
                 >
                     {erBetalt ? 'Betalt' : 'Ikke betalt'}
@@ -47,7 +47,7 @@ const BotBoks: React.FC<BotBoksProps> = ({
             </div>
 
             {harKommentar && (
-                <div className="bg-blue-50 text-slate-800 rounded-md px-3 py-2 text-[14px]">{bot.kommentar}</div>
+                <div className="bg-blue-50 text-slate-800 rounded-md px-3 py-2 text-sm">{bot.kommentar}</div>
             )}
 
             {kanEndreStatus && (

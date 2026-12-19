@@ -6,7 +6,7 @@ export default function TabellData({ verdi, erNok }: { verdi: number | string | 
         <td className="py-2 px-4 border-b text-center">
             {verdi === undefined && (
                 <div className="flex justify-center items-center h-full">
-                    <div className="h-[50px] w-[50px]">
+                    <div className="size-12">
                         <Laster />
                     </div>
                 </div>

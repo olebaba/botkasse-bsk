@@ -7,7 +7,7 @@ export default function Logo() {
             data-name="Layer 1"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 394.78 145.94"
-            width="10em"
+            className="w-36 sm:w-40 h-auto"
         >
             <title>bekkelagets-sk-logo</title>
             <path

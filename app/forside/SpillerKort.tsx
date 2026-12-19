@@ -199,7 +199,7 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                             </span>
                         </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-2 mt-2 md:mt-0 md:ml-auto md:w-[290px] lg:w-[320px] shrink-0">
+                    <div className="grid grid-cols-2 gap-2 mt-2 md:mt-0 md:ml-auto md:w-72 lg:w-80 shrink-0">
                         <MetrikkBoks
                             verdi={botStatistikk.maaBetales}
                             enhet="kr"

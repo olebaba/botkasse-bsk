@@ -12,12 +12,12 @@ const EnkelModal = ({ apen, onClose, tittel, innhold, children }: SimpleModalPro
     if (!apen) return null
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             {/* Backdrop */}
             <div className="fixed inset-0 bg-black/50" onClick={onClose}></div>
 
             {/* Modal Box */}
-            <div className="relative bg-white rounded-lg shadow-lg p-6 max-w-lg w-full z-50">
+            <div className="relative bg-white rounded-lg shadow-lg p-4 sm:p-6 max-w-lg w-full max-h-[90dvh] overflow-y-auto z-50">
                 {/* Modal Title */}
                 <h1 className="text-lg font-bold text-vipps-dark-blue border-b border-gray-200 pb-2 mb-4">{tittel}</h1>
 
