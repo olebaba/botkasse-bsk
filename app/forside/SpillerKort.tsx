@@ -1,5 +1,6 @@
 import React, { useMemo, useCallback, useState } from 'react'
 import {
+    beregnBelopForSesongvalg,
     beregnSumBetaltForSesong,
     beregnSumMaaBetalesForSesong,
     beregnSumNyeBoterForSesong,
@@ -106,6 +107,10 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
             antallBoter: filtrerteBoter.length,
         }
     }, [spiller.boter, valgtSesong, visAlleSesonger])
+
+    const belopTilBetaling = useMemo(() => {
+        return beregnBelopForSesongvalg(spiller.boter || [], visAlleSesonger, valgtSesong)
+    }, [spiller.boter, visAlleSesonger, valgtSesong])
 
     const getKortKlasser = useCallback(() => {
         const base = 'rounded-sm shadow-sm border border-gray-200 p-4 flex flex-col gap-2 transition-all duration-600'
@@ -254,12 +259,21 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                         </div>
                     </div>
 
-                    <Knapp
-                        variant="vipps"
-                        className="px-3 py-2 mb-2"
-                        onClick={handleVippsBetaling}
-                        tekst="Betal bøter i Vipps"
-                    />
+                    <div className="flex items-center justify-between gap-3 flex-wrap mb-2">
+                        <span
+                            className={`text-sm font-semibold ${
+                                belopTilBetaling > 0 ? 'text-red-600' : 'text-green-600'
+                            }`}
+                        >
+                            {belopTilBetaling} kr å betale
+                        </span>
+                        <Knapp
+                            variant="vipps"
+                            className="px-3 py-2"
+                            onClick={handleVippsBetaling}
+                            tekst="Betal bøter i Vipps"
+                        />
+                    </div>
 
                     <ListBoter
                         forseelser={forseelser}
