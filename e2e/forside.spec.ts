@@ -15,7 +15,7 @@ test.describe('Forsiden', () => {
         await lastSide(page, context, '/', 'gjest')
 
         await forventTekst(page, 'Lagkassen')
-        await forventTekst(page, `${FORVENTET_LAGKASSE} kr`)
+        await expect(page.getByRole('paragraph').filter({ hasText: `${FORVENTET_LAGKASSE} kr` })).toBeVisible()
 
         await klikkKnapp(page, 'Se utgifter')
         await forventOverskrift(page, 'Utgifter fra botkassen')
@@ -75,6 +75,26 @@ test.describe('Forsiden', () => {
         await expect(spillernavn.last()).toHaveText('Anders Berg')
     })
 
+    test('viser total sum ved navnet og frister på spillerkort', async ({ page, context }) => {
+        await lastSide(page, context, '/', 'gjest')
+
+        const kariKort = page.getByRole('button', { name: /Kari Hansen/ })
+        await expect(kariKort).toContainText('700 kr')
+        await expect(kariKort).toContainText('betalt denne sesongen')
+        await expect(kariKort).toContainText('0 kr')
+        await expect(kariKort).toContainText('Frist 15. mars')
+        await expect(kariKort).toContainText('400 kr')
+        await expect(kariKort).toContainText('Frist 15. april')
+
+        const olaKort = page.getByRole('button', { name: /Ola Nordmann/ })
+        await expect(olaKort).toContainText('350 kr')
+        await expect(olaKort).toContainText('150 kr')
+
+        await klikkKnapp(page, 'Alle sesonger')
+        await expect(kariKort).toContainText('800 kr')
+        await expect(kariKort).toContainText('betalt alle sesonger')
+    })
+
     test('ekspanderer spillerkort, viser bøter, sesongfilter og åpner Vipps-dialog', async ({ page, context }) => {
         await lastSide(page, context, '/', 'gjest')
 
@@ -87,6 +107,9 @@ test.describe('Forsiden', () => {
 
         await page.locator('#sesong-7').selectOption('alle')
         await forventTekst(page, 'Statistikk for alle sesonger')
+        const betalingsBoks = page.getByRole('button', { name: 'Betal bøter i Vipps' }).locator('..')
+        await expect(betalingsBoks).toContainText('150 kr')
+        await expect(betalingsBoks).toContainText('Frist 15. mars')
 
         await klikkKnapp(page, 'Betal bøter i Vipps')
         await forventOverskrift(page, 'Betal bøter i vipps')
