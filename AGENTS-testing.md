@@ -38,4 +38,5 @@ Ingen enhetstestrammeverk for komponenter, og det skal ikke legges til uten besk
 - `lib/auth/validateRequest.ts` leser test-cookien `e2e_rolle` (`gjest`, `bruker`, `admin`) via `settTestRolle()` i `e2e/hjelpere/auth.ts`
 - Alle `/api/**`-kall mockes med `settOppApiMock(page)` i `e2e/hjelpere/apiMock.ts` (rutehåndterere i `e2e/hjelpere/apiRuter.ts`), som også låser nettleserklokken til en statisk dato (`TEST_DATO` i `e2e/hjelpere/testdata.ts`) for 100 % deterministiske sesong- og månedsberegninger
 - Gjenbruk side- og assertion-hjelpere fra `e2e/hjelpere/side.ts` (`lastSide`, `forventOverskrift`, `forventTekst`, `klikkKnapp`, m.fl.)
+- Hjelperne i `e2e/hjelpere/side.ts` gjør delstreng-matching på `name` som standard: gi ikonknapper unike `aria-label` som ikke overlapper synlige knapptekster (f.eks. «Steng» i stedet for «Lukk vindu» når en «Lukk»-knapp finnes), eller send `{ exact: true }`
 - Testene kjører på mobil-viewport (`Pixel 5`)

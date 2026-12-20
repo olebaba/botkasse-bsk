@@ -67,6 +67,7 @@ Hooks viser tilbakemelding med `melding` og `AlertTypes` (se `hooks/useBotSkjema
 - **Farger og tema:** Kun lyst tema (ikke bruk `dark:`-klasser). Bruk klubbfargene BSK-blå (`bg-bsk-bla`, `#004b93`) og BSK-gul (`yellow-300`). Vipps-oransje (`vipps-orange`) er reservert Vipps-betaling
 - **Beløp:** Formater alltid kronebeløp med norsk tusenskille (`lib/formaterBelop.ts`) og `tabular-nums`
 - **Komponenter:** Ikke overstyr bakgrunnsfarger på `Knapp` via `className` (bruker `classNames`, ikke `tailwind-merge`) — bruk eller utvid `variant`. Unngå nøstede interaktive elementer
+- **Layout og modaler:** Sideavstand, maksbredde og plass til bunnnavigasjon styres sentralt i `<main>` i `app/layout.tsx` (ikke legg på egne toppmarginer per side). Gjenbruk `EnkelModal` for modaler/bottom sheets — den håndterer tilgjengelighet og mobil/iOS-scroll-lås (`position: fixed` + bevart `scrollY` og `overscroll-contain`)
 
 ## Git og PR
 
