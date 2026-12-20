@@ -2,12 +2,11 @@ import { expect, test, type Page } from '@playwright/test'
 import { forventKnapp, forventOverskrift, klikkLenke, lastSide } from './hjelpere/side.ts'
 
 const finnSynligNavLenke = async (page: Page, tekst: string) => {
-    const burger = page.locator('nav button').first()
-    if (await burger.isVisible()) {
-        await burger.click()
-        return page.locator('#navbar-mobile').getByRole('link', { name: tekst })
+    const mobilNav = page.locator('nav[aria-label="Mobilnavigasjon"]')
+    if (await mobilNav.isVisible()) {
+        return mobilNav.getByRole('link', { name: tekst })
     }
-    return page.locator('nav').getByRole('link', { name: tekst }).first()
+    return page.locator('nav[aria-label="Toppmeny"]').getByRole('link', { name: tekst }).first()
 }
 
 test.describe('Tilgangskontroll og navigasjon', () => {
