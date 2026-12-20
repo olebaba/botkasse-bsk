@@ -73,7 +73,7 @@ const Forside = ({ bruker, gjestebrukerAction }: ForsideProps) => {
     }
 
     return (
-        <div className="container mx-auto p-4 mt-28">
+        <div className="p-4">
             <VippsDialog
                 tittel="Betal bøter i vipps"
                 spiller={vippsDialog?.spiller}

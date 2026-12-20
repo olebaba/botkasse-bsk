@@ -75,7 +75,7 @@ export const MinSideClient = ({ brukerId, brukernavn, erGjest, logoutAction }: M
 
     return (
         <div className="min-h-screen flex items-start justify-center">
-            <div className="container mx-auto p-4 mt-24 max-w-lg">
+            <div className="container mx-auto p-4 max-w-lg">
                 <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-8 flex flex-col items-center">
                     {!erGjest && (
                         <div className="w-20 h-20 rounded-full bg-slate-900 text-yellow-300 flex items-center justify-center text-3xl font-bold shadow-xs mb-4">
