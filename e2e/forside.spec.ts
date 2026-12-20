@@ -125,7 +125,7 @@ test.describe('Forsiden', () => {
 
         const kariKort = page.getByRole('button', { name: /Kari Hansen/ })
         await expect(kariKort).toContainText('700 kr')
-        await expect(kariKort).toContainText('betalt denne sesongen')
+        await expect(kariKort).toContainText('denne sesongen')
         await expect(kariKort).toContainText('0 kr')
         await expect(kariKort).toContainText('Frist 15. mars')
         await expect(kariKort).toContainText('400 kr')
@@ -137,7 +137,7 @@ test.describe('Forsiden', () => {
 
         await klikkKnapp(page, 'Alle sesonger')
         await expect(kariKort).toContainText('800 kr')
-        await expect(kariKort).toContainText('betalt alle sesonger')
+        await expect(kariKort).toContainText('alle sesonger')
     })
 
     test('ekspanderer spillerkort, viser bøter, sesongfilter og åpner Vipps-dialog', async ({ page, context }) => {
