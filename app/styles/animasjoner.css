@@ -102,3 +102,34 @@
     display: inline-block;
     transform-origin: center center;
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .animert-teller,
+    .animert-tall-10000::before,
+    .animert-tall-fade-in,
+    .animert-tall-fortsett::before,
+    .animate-spin-cool {
+        animation: none;
+    }
+
+    .animert-teller {
+        --tall: var(--maal);
+    }
+
+    .animert-tall-10000::before {
+        --value: 10000;
+    }
+
+    .animert-tall-fortsett::before {
+        --value: var(--target-value);
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
