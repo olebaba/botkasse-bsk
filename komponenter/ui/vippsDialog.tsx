@@ -42,7 +42,7 @@ const VippsDialog = ({
         const vippsUrl = generateVippsUrl('97513023', belopOre, `Bøter for måneden ${maaned}`)
 
         // Kopier URL til utklippstavle før vi åpner Vipps
-        navigator.clipboard.writeText(vippsUrl).then(() => {
+        navigator.clipboard.writeText(belopKr.toFixed(0)).then(() => {
             setKopiert(true)
             setVisBelop(false)
             setTimeout(() => {
