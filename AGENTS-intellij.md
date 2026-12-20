@@ -26,6 +26,8 @@ execute_run_configuration(
 ```
 
 > **Merk:** Ikke bruk `test`. Den starter Vitest i watch-modus og blir aldri ferdig.
+>
+> **Worktrees:** IntelliJ MCP peker på hovedprosjektet som er åpent i IDE-en. Ved arbeid i et eget `git worktree`, kjør `bun` direkte i worktree-mappen (og `bun install` først hvis `node_modules` mangler).
 
 ## Database
 
