@@ -1,5 +1,6 @@
 import { Knapp } from '@/komponenter/ui/Knapp.tsx'
 import React from 'react'
+import { formaterBelop } from '@/lib/formaterBelop.ts'
 import type { Bot } from '@/app/api/boter/[spiller_id]/route.ts'
 import type { Forseelse } from '@/app/api/boter/typer/route.ts'
 
@@ -32,8 +33,8 @@ const BotBoks: React.FC<BotBoksProps> = ({
             </div>
 
             <div className="flex items-end justify-between">
-                <div className="text-blue-700 font-semibold text-xl sm:text-2xl leading-none tracking-tight">
-                    {bot.belop} kr
+                <div className="text-blue-700 font-semibold text-xl sm:text-2xl leading-none tracking-tight tabular-nums">
+                    {formaterBelop(Number(bot.belop))}
                 </div>
                 <span
                     className={

@@ -22,6 +22,7 @@ import dayjs from '@/lib/dayjs.ts'
 import type { User } from 'lucia'
 import Sjerneikon from '@/ikoner/Sjerneikon'
 import AlertBanner, { AlertTypes } from '@/komponenter/ui/AlertBanner.tsx'
+import { formaterBelop } from '@/lib/formaterBelop.ts'
 
 interface SpillerKortProps {
     spiller: Spiller
@@ -113,13 +114,16 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
     }, [spiller.boter, visAlleSesonger, valgtSesong])
 
     const getKortKlasser = useCallback(() => {
-        const base = 'rounded-sm shadow-sm border border-gray-200 p-4 flex flex-col gap-2 transition-all duration-600'
-        const bakgrunn = botStatistikk.alleBetalt ? 'bg-green-100' : 'bg-red-200'
-        const ring = merInfoOpen ? 'ring-2 ring-blue-500' : 'hover:ring-1 hover:ring-blue-300 cursor-pointer'
-        const favorittBorder = erFavoritt ? 'ring-2 ring-yellow-400' : ''
-        const egenSpillerBorder = erEgenSpiller ? 'ring-2 ring-blue-400 bg-blue-50' : ''
+        const base =
+            'bg-white rounded-xl shadow-xs border border-slate-200 border-l-4 p-4 flex flex-col gap-2 transition-shadow duration-200'
+        const statusKant = botStatistikk.alleBetalt ? 'border-l-green-600' : 'border-l-red-500'
+        const ring = merInfoOpen
+            ? 'ring-2 ring-slate-900'
+            : erEgenSpiller || erFavoritt
+              ? 'ring-1 ring-yellow-400 hover:shadow-sm'
+              : 'hover:shadow-sm'
 
-        return `${base} ${egenSpillerBorder || bakgrunn} ${ring} ${favorittBorder}`
+        return `${base} ${statusKant} ${ring}`
     }, [botStatistikk.alleBetalt, merInfoOpen, erFavoritt, erEgenSpiller])
 
     const handleToggleInfo = useCallback(() => {
@@ -183,9 +187,14 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                         {visSjerne && (
                             <>
                                 {erEgenSpiller ? (
-                                    <div title="Din spiller" aria-label="Din spiller">
+                                    <span
+                                        title="Din spiller"
+                                        aria-label="Din spiller"
+                                        className="inline-flex items-center gap-1 rounded-full bg-yellow-100 border border-yellow-300 px-2 py-0.5 text-xs font-semibold text-slate-900"
+                                    >
                                         <Sjerneikon type="egen" />
-                                    </div>
+                                        <span>Deg</span>
+                                    </span>
                                 ) : (
                                     <button
                                         type="button"
@@ -199,9 +208,11 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                                 )}
                             </>
                         )}
-                        <span className="inline-flex items-baseline gap-1 px-2 py-0.5 rounded-full bg-white/80 border border-gray-200 whitespace-nowrap">
-                            <span className="text-xs font-semibold text-gray-800">{botStatistikk.sumAlle} kr</span>
-                            <span className="text-xs text-gray-500">
+                        <span className="inline-flex items-baseline gap-1 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 whitespace-nowrap">
+                            <span className="text-xs font-semibold text-slate-800 tabular-nums">
+                                {formaterBelop(botStatistikk.sumAlle)}
+                            </span>
+                            <span className="text-xs text-slate-600">
                                 {visAlleSesonger ? 'betalt alle sesonger' : 'betalt denne sesongen'}
                             </span>
                         </span>
@@ -230,7 +241,10 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
             </div>
 
             {merInfoOpen && (
-                <div className="mt-2 bg-yellow-50 rounded-sm p-2" onClick={(e) => e.stopPropagation()}>
+                <div
+                    className="mt-2 pt-3 border-t border-slate-200 bg-slate-50/70 rounded-lg p-3"
+                    onClick={(e) => e.stopPropagation()}
+                >
                     <div className="mb-2 space-y-3">
                         <div className="flex items-center gap-2">
                             <label htmlFor={`sesong-${spiller.id}`} className="font-medium text-sm">
@@ -251,8 +265,8 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                             </Select>
                         </div>
 
-                        <div className="bg-linear-to-r from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-200">
-                            <h4 className="font-semibold text-gray-800 mb-3 text-center">
+                        <div className="bg-white rounded-lg p-4 border border-slate-200">
+                            <h4 className="font-semibold text-slate-800 mb-3 text-center">
                                 {valgtSesong === 'alle'
                                     ? 'Statistikk for alle sesonger'
                                     : valgtSesong === ''
@@ -268,21 +282,19 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                     </div>
 
                     <div
-                        className={`flex items-center justify-center gap-4 flex-wrap my-4 rounded-lg border px-4 py-3 ${
-                            belopTilBetaling > 0
-                                ? 'bg-linear-to-r from-red-50 to-orange-50 border-red-200'
-                                : 'bg-linear-to-r from-green-50 to-emerald-50 border-green-200'
+                        className={`flex items-center justify-center gap-4 flex-wrap my-4 rounded-lg border px-4 py-3 bg-white ${
+                            belopTilBetaling > 0 ? 'border-red-200' : 'border-emerald-200'
                         }`}
                     >
                         <div className="text-center">
                             <div
-                                className={`text-xl sm:text-2xl font-bold whitespace-nowrap leading-tight ${
-                                    belopTilBetaling > 0 ? 'text-red-600' : 'text-green-600'
+                                className={`text-xl sm:text-2xl font-bold whitespace-nowrap leading-tight tabular-nums ${
+                                    belopTilBetaling > 0 ? 'text-red-600' : 'text-green-700'
                                 }`}
                             >
-                                {belopTilBetaling} kr
+                                {formaterBelop(belopTilBetaling)}
                             </div>
-                            <div className="text-xs text-gray-600 leading-tight">Frist 15. {denneMaaneden}</div>
+                            <div className="text-xs text-slate-600 leading-tight">Frist 15. {denneMaaneden}</div>
                         </div>
                         <Knapp
                             variant="vipps"

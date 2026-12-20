@@ -28,7 +28,7 @@ export interface MinSideClientProps {
 }
 
 const LagreSomAppSeksjon = () => (
-    <div className="bg-gray-50 dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-700">
+    <div className="bg-slate-50 rounded-xl shadow-xs p-6 border border-slate-200">
         <Header size="medium" className="mb-2" text="Lagre siden som app!" />
         <Header size="small" className="mb-1" text="For iOS:" />
         <div className="flex items-center gap-2 mb-2">
@@ -46,9 +46,9 @@ const LagreSomAppSeksjon = () => (
 )
 
 const OpprettBrukerSeksjon = () => (
-    <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl shadow-sm p-6 border border-blue-200 dark:border-blue-700">
+    <div className="bg-slate-50 rounded-xl shadow-xs p-6 border border-slate-200">
         <Header size="medium" className="mb-3" text="Opprett bruker" />
-        <p className="text-gray-700 dark:text-gray-300 mb-4 text-sm leading-relaxed">
+        <p className="text-slate-700 mb-4 text-sm leading-relaxed">
             Som registrert bruker får du lettere tilgang til dine egne bøter og kan oppdatere informasjon din.
         </p>
         <Link href="/signup">
@@ -65,7 +65,7 @@ export const MinSideClient = ({ brukerId, brukernavn, erGjest, logoutAction }: M
 
     if (loading && !erGjest) {
         return (
-            <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center">
+            <div className="min-h-screen flex items-center justify-center">
                 <Loading />
             </div>
         )
@@ -74,11 +74,11 @@ export const MinSideClient = ({ brukerId, brukernavn, erGjest, logoutAction }: M
     const initialer = hentInitialer(spillerInfo?.navn)
 
     return (
-        <div className="min-h-screen bg-white dark:bg-gray-950 flex items-start justify-center">
+        <div className="min-h-screen flex items-start justify-center">
             <div className="container mx-auto p-4 mt-24 max-w-lg">
-                <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 p-8 flex flex-col items-center">
+                <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-8 flex flex-col items-center">
                     {!erGjest && (
-                        <div className="w-20 h-20 rounded-full bg-blue-600 text-white flex items-center justify-center text-3xl font-bold shadow-lg mb-4">
+                        <div className="w-20 h-20 rounded-full bg-slate-900 text-yellow-300 flex items-center justify-center text-3xl font-bold shadow-xs mb-4">
                             {initialer}
                         </div>
                     )}
@@ -93,7 +93,7 @@ export const MinSideClient = ({ brukerId, brukernavn, erGjest, logoutAction }: M
                             <MinSideInfo brukerId={brukerId} brukernavn={brukernavn} spillerInfo={spillerInfo} />
                         )}
                     </div>
-                    {!erGjest && <div className="w-full border-t border-gray-200 dark:border-gray-700 my-6" />}
+                    {!erGjest && <div className="w-full border-t border-slate-200 my-6" />}
                     {!erGjest && (
                         <form action={logoutAction} className="w-full">
                             <Knapp
