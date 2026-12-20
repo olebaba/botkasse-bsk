@@ -1,4 +1,5 @@
 import React from 'react'
+import { formaterTall } from '@/lib/formaterBelop.ts'
 
 interface MetrikkBoksProps {
     verdi: number
@@ -10,24 +11,24 @@ interface MetrikkBoksProps {
 
 const MetrikkBoks: React.FC<MetrikkBoksProps> = ({ verdi, enhet, tekst, farge, className = '' }) => {
     const fargeKlasser = {
-        red: 'bg-linear-to-r from-red-50 to-orange-50 border-red-200',
-        blue: 'bg-linear-to-r from-blue-50 to-indigo-50 border-blue-200',
-        green: 'bg-linear-to-r from-green-50 to-emerald-50 border-green-200',
-        gray: 'bg-white/80 border-gray-200',
+        red: 'bg-red-50/70 border-red-200',
+        blue: 'bg-slate-50 border-slate-200',
+        green: 'bg-emerald-50/70 border-emerald-200',
+        gray: 'bg-slate-50 border-slate-200',
     }
 
     const tekstFarger = {
         red: 'text-red-600',
-        blue: 'text-blue-600',
-        green: 'text-green-600',
-        gray: 'text-gray-600',
+        blue: 'text-slate-900',
+        green: 'text-green-700',
+        gray: 'text-slate-600',
     }
 
     return (
         <div className={`${fargeKlasser[farge]} rounded-lg p-2 border flex flex-col justify-center ${className}`}>
             <div className="text-center">
-                <div className={`text-base sm:text-lg font-bold whitespace-nowrap ${tekstFarger[farge]}`}>
-                    {enhet ? `${verdi} ${enhet}` : verdi}
+                <div className={`text-base sm:text-lg font-bold whitespace-nowrap tabular-nums ${tekstFarger[farge]}`}>
+                    {enhet ? `${formaterTall(verdi)} ${enhet}` : formaterTall(verdi)}
                 </div>
                 <div className="text-xs text-gray-600 leading-tight">{tekst}</div>
             </div>
