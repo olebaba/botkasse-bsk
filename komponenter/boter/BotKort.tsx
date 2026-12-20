@@ -54,8 +54,8 @@ export const BetaltBotKort = ({ bot, forseelse, onMarkerUbetalt }: BotKortProps)
 
     return (
         <div className="border border-green-200 bg-green-50 rounded-lg p-4 transition-all">
-            <div className="flex items-start justify-between">
-                <div className="flex-1">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                <div className="flex-1 min-w-0">
                     <div className="font-semibold text-gray-900">{forseelse?.navn}</div>
                     <div className="text-sm text-gray-600 mt-1">
                         <span className="font-medium">Dato:</span> {dato}
@@ -67,11 +67,12 @@ export const BetaltBotKort = ({ bot, forseelse, onMarkerUbetalt }: BotKortProps)
                     )}
                     <div className="text-green-600 font-medium text-sm mt-1">Betalt</div>
                 </div>
-                <div className="flex items-center space-x-3">
-                    <div className="text-lg font-bold text-gray-900">{bot.belop} kr</div>
+                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-green-200/70">
+                    <div className="text-lg font-bold text-gray-900 whitespace-nowrap">{bot.belop} kr</div>
                     <button
+                        type="button"
                         onClick={onMarkerUbetalt}
-                        className="px-3 py-1 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+                        className="min-h-11 px-3 py-2 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors whitespace-nowrap"
                     >
                         Marker ubetalt
                     </button>

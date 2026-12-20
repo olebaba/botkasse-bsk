@@ -19,9 +19,12 @@ export default async function Page() {
                             Mobilnummer
                         </label>
                         <input
+                            type="tel"
+                            inputMode="tel"
+                            autoComplete="tel"
                             name="brukernavn"
                             id="brukernavn"
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-xs focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full min-h-11 px-3 py-2 text-base border border-gray-300 rounded-lg shadow-xs focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                             placeholder="Skriv inn mobilnummer"
                         />
                     </div>
@@ -31,9 +34,10 @@ export default async function Page() {
                         </label>
                         <input
                             type="password"
+                            autoComplete="current-password"
                             name="passord"
                             id="passord"
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-xs focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full min-h-11 px-3 py-2 text-base border border-gray-300 rounded-lg shadow-xs focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                             placeholder="Skriv inn passord"
                         />
                     </div>

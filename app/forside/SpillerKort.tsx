@@ -166,6 +166,12 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
             <div
                 className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between cursor-pointer"
                 onClick={handleToggleInfo}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        handleToggleInfo()
+                    }
+                }}
                 tabIndex={0}
                 role="button"
                 aria-pressed={merInfoOpen}
@@ -182,8 +188,9 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                                     </div>
                                 ) : (
                                     <button
+                                        type="button"
                                         onClick={handleToggleFavoritt}
-                                        className="hover:scale-110 transition-all duration-200 hover:bg-yellow-100 rounded-full p-1 border border-transparent hover:border-yellow-300 focus:outline-hidden focus:ring-2 focus:ring-yellow-300"
+                                        className="min-h-11 min-w-11 inline-flex items-center justify-center hover:scale-110 transition-all duration-200 hover:bg-yellow-100 rounded-full border border-transparent hover:border-yellow-300 focus:outline-hidden focus:ring-2 focus:ring-yellow-300"
                                         title={erFavoritt ? 'Fjern fra favoritter' : 'Legg til som favoritt'}
                                         aria-label={erFavoritt ? 'Fjern fra favoritter' : 'Legg til som favoritt'}
                                     >
@@ -214,11 +221,12 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                         />
                     </div>
                 </div>
-                <Knapp
-                    variant="secondary"
-                    className="text-xs px-2 py-1 mt-2 md:mt-0 md:ml-2 md:w-32 shrink-0"
-                    tekst={merInfoOpen ? 'Skjul' : 'Trykk for mer info'}
-                />
+                <span
+                    aria-hidden="true"
+                    className="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-gray-100 text-gray-700 font-medium text-xs px-3 py-2 mt-2 md:mt-0 md:ml-2 md:w-32 shrink-0"
+                >
+                    {merInfoOpen ? 'Skjul' : 'Trykk for mer info'}
+                </span>
             </div>
 
             {merInfoOpen && (

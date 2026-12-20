@@ -53,8 +53,11 @@ export default function SpillerBøter({
     }, [])
 
     const getKnappKlasser = useCallback((erAktiv: boolean) => {
-        const base = 'px-4 py-2 rounded-sm whitespace-nowrap transition-colors'
-        const variant = erAktiv ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+        const base =
+            'min-h-11 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-center leading-tight cursor-pointer'
+        const variant = erAktiv
+            ? 'bg-white text-slate-900 shadow-xs'
+            : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
         return `${base} ${variant}`
     }, [])
 
@@ -93,28 +96,36 @@ export default function SpillerBøter({
 
     return (
         <>
-            <div className="mb-4 flex gap-2 flex-wrap">
-                <button
-                    className={getKnappKlasser(!visAlleSesonger)}
-                    onClick={() => setVisAlleSesonger(false)}
-                    type="button"
+            <div className="mb-4 flex flex-col gap-3">
+                <div
+                    className="grid grid-cols-2 rounded-xl bg-slate-200/80 p-1 gap-1"
+                    role="group"
+                    aria-label="Sesongvalg"
                 >
-                    Gjeldende sesong {sesongTekst}
-                </button>
-                <button
-                    className={getKnappKlasser(visAlleSesonger)}
-                    onClick={() => setVisAlleSesonger(true)}
-                    type="button"
-                >
-                    Alle sesonger
-                </button>
+                    <button
+                        className={getKnappKlasser(!visAlleSesonger)}
+                        onClick={() => setVisAlleSesonger(false)}
+                        type="button"
+                        aria-pressed={!visAlleSesonger}
+                    >
+                        Gjeldende sesong {sesongTekst}
+                    </button>
+                    <button
+                        className={getKnappKlasser(visAlleSesonger)}
+                        onClick={() => setVisAlleSesonger(true)}
+                        type="button"
+                        aria-pressed={visAlleSesonger}
+                    >
+                        Alle sesonger
+                    </button>
+                </div>
                 <div className="flex gap-2 items-center">
-                    <label htmlFor="sortering" className="text-sm">
+                    <label htmlFor="sortering" className="text-sm font-medium text-slate-700 shrink-0">
                         Sorter:
                     </label>
                     <select
                         id="sortering"
-                        className="px-2 py-1 rounded-sm border border-gray-300 text-sm"
+                        className="flex-1 min-h-11 px-3 py-2 rounded-lg border border-gray-300 bg-white text-base"
                         value={sortering}
                         onChange={(e) => handleSorteringChange(e.target.value as Sortering)}
                     >
@@ -126,7 +137,7 @@ export default function SpillerBøter({
                     </select>
                     <button
                         type="button"
-                        className="px-2 py-1 rounded-sm border border-gray-300 text-sm"
+                        className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white text-base font-semibold hover:bg-gray-50 transition-colors cursor-pointer shrink-0"
                         onClick={() => setRetning((r) => (r === 'stigende' ? 'synkende' : 'stigende'))}
                         title={retning === 'stigende' ? 'Sorter synkende' : 'Sorter stigende'}
                     >
