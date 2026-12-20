@@ -30,7 +30,7 @@ const GjesteTilgangModal = ({ gjestebrukerAction }: GjesteTilgangModalProps) => 
 
         try {
             const result = await gjestebrukerAction(formData)
-            if (result.error) {
+            if (result?.error) {
                 timeoutRef.current = setTimeout(() => {
                     setError(result.error)
                     setLasterSkjema(false)

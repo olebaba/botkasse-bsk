@@ -1,5 +1,15 @@
 import { expect, test, type Page } from '@playwright/test'
-import { forventKnapp, forventOverskrift, klikkLenke, lastSide } from './hjelpere/side.ts'
+import {
+    forventKnapp,
+    forventOverskrift,
+    forventOverskriftSkjult,
+    forventTekst,
+    klikkKnapp,
+    klikkLenke,
+    lastSide,
+} from './hjelpere/side.ts'
+import { E2E_GJESTEKODE } from './hjelpere/auth.ts'
+import { FORVENTET_LAGKASSE } from './hjelpere/testdata.ts'
 
 const finnSynligNavLenke = async (page: Page, tekst: string) => {
     const mobilNav = page.locator('nav[aria-label="Mobilnavigasjon"]')
@@ -16,6 +26,23 @@ test.describe('Tilgangskontroll og navigasjon', () => {
         await forventOverskrift(page, 'Siden er ikke åpen for alle')
         await expect(page.getByPlaceholder('Kode')).toBeVisible()
         await forventKnapp(page, 'Send inn')
+    })
+
+    test('innsending av gjestekode laster bøter og lagkasse uten reload', async ({ page, context }) => {
+        await lastSide(page, context, '/')
+
+        await forventOverskrift(page, 'Siden er ikke åpen for alle')
+        await page.getByPlaceholder('Kode').fill('feilkode')
+        await klikkKnapp(page, 'Send inn')
+        await forventTekst(page, 'Feil kode oppgitt.')
+
+        await page.getByPlaceholder('Kode').fill(E2E_GJESTEKODE)
+        await klikkKnapp(page, 'Send inn')
+
+        await forventOverskriftSkjult(page, 'Siden er ikke åpen for alle')
+        await forventOverskrift(page, 'Kari Hansen')
+        await forventOverskrift(page, 'Ola Nordmann')
+        await expect(page.getByRole('paragraph').filter({ hasText: `${FORVENTET_LAGKASSE} kr` })).toBeVisible()
     })
 
     for (const beskyttetRute of ['/boter', '/minside', '/boter/sjef']) {
