@@ -149,7 +149,19 @@ export const behandleBoterRute = (route: Route, url: URL, kontroller: ApiMockKon
     }
 
     if (path === '/api/boter/typer' && method === 'GET') {
-        return jsonSvar(route, kontroller.forseelser)
+        const antallPerForseelse: Record<string, number> = {}
+        for (const spiller of kontroller.spillere) {
+            for (const bot of spiller.boter) {
+                antallPerForseelse[bot.forseelseId] = (antallPerForseelse[bot.forseelseId] ?? 0) + 1
+            }
+        }
+        const beriket = kontroller.forseelser
+            .map((forseelse) => ({
+                ...forseelse,
+                antallBoter: forseelse.antallBoter ?? antallPerForseelse[forseelse.id] ?? 0,
+            }))
+            .sort((a, b) => b.antallBoter - a.antallBoter || a.navn.localeCompare(b.navn, 'nb'))
+        return jsonSvar(route, beriket)
     }
 
     if (path === '/api/boter/betal' && method === 'POST') {

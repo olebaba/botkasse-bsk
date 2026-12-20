@@ -22,6 +22,7 @@ export type TestForseelse = {
     beløp: number
     beskrivelse: string
     oppdatert: string
+    antallBoter?: number
 }
 
 export type TestUtgift = {
