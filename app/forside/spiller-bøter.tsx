@@ -125,7 +125,7 @@ export default function SpillerBøter({
                     </label>
                     <select
                         id="sortering"
-                        className="flex-1 min-h-11 px-3 py-2 rounded-lg border border-gray-300 bg-white text-base"
+                        className="flex-1 min-w-0 min-h-11 px-3 py-2 rounded-lg border border-gray-300 bg-white text-base"
                         value={sortering}
                         onChange={(e) => handleSorteringChange(e.target.value as Sortering)}
                     >

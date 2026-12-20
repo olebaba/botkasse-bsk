@@ -247,13 +247,14 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                 >
                     <div className="mb-2 space-y-3">
                         <div className="flex items-center gap-2">
-                            <label htmlFor={`sesong-${spiller.id}`} className="font-medium text-sm">
+                            <label htmlFor={`sesong-${spiller.id}`} className="font-medium text-sm shrink-0">
                                 Vis sesong:
                             </label>
                             <Select
                                 id={`sesong-${spiller.id}`}
                                 value={valgtSesong}
                                 onChange={(e) => setValgtSesong(e.target.value)}
+                                className="flex-1"
                             >
                                 <option value="">Gjeldende sesong</option>
                                 <option value="alle">Alle sesonger</option>
