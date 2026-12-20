@@ -92,18 +92,12 @@ const VippsDialog = ({
                     </div>
                 </div>
                 <div className="flex justify-end space-x-3">
+                    <Knapp variant="secondary" tekst="Avbryt" onClick={handleCloseModal} />
                     <Knapp
-                        tekst="Avbryt"
-                        onClick={handleCloseModal}
-                        className="px-4 py-2 bg-vipps-light-gray text-vipps-dark-blue rounded-md"
-                    />
-                    <Knapp
+                        variant={belopKr === 0 ? 'secondary' : 'vipps'}
                         tekst={belopKr === 0 ? 'Ingen bøter å betale' : kopiert ? 'Kopierer...' : 'Åpne Vipps'}
-                        className={`px-4 py-2 rounded-md flex items-center space-x-2 ${
-                            belopKr === 0
-                                ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                                : 'bg-vipps-orange text-white hover:bg-orange-600'
-                        }`}
+                        className="flex items-center space-x-2"
+                        disabled={belopKr === 0}
                         onClick={belopKr === 0 ? undefined : () => betalIVipps(spiller)}
                     />
                 </div>

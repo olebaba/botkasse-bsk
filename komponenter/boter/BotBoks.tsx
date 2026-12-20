@@ -54,7 +54,7 @@ const BotBoks: React.FC<BotBoksProps> = ({
             {kanEndreStatus && (
                 <div className="pt-1 flex flex-wrap gap-2">
                     <Knapp
-                        className={erBetalt ? 'bg-red-600 hover:bg-red-600' : 'bg-emerald-600 hover:bg-emerald-600'}
+                        variant={erBetalt ? 'danger' : 'success'}
                         tekst={erBetalt ? 'Sett ubetalt' : 'Sett betalt'}
                         onClick={onToggleBetalt}
                     />

@@ -1,10 +1,17 @@
 import type { Metadata } from 'next'
+import { Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import React from 'react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import { Analytics } from '@vercel/analytics/react'
 import manifest from '@/app/manifest.ts'
 import Navbar from '@/komponenter/navigasjon/Navbar.tsx'
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+    subsets: ['latin'],
+    variable: '--font-sans',
+    display: 'swap',
+})
 
 export const metadata: Metadata = {
     title: 'Bækkelaget botkasse',
@@ -32,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="no">
+        <html lang="no" className={plusJakartaSans.variable}>
             <body className="antialiased">
                 <Navbar />
                 <main className="pt-20 pb-24 sm:pb-8 max-w-3xl mx-auto">{children}</main>

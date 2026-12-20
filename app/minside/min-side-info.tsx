@@ -41,9 +41,7 @@ export const MinSideInfo = ({ brukerId, brukernavn, spillerInfo }: MinSideInfoPr
                         <div className="flex flex-wrap gap-2 mt-2">
                             {!rediger && <Knapp tekst="Endre info" onClick={() => setRediger(true)} />}
                             {rediger && <Knapp type="submit" tekst="Lagre endringer" />}
-                            {rediger && (
-                                <Knapp className="bg-red-500" tekst="Avbryt" onClick={() => setRediger(false)} />
-                            )}
+                            {rediger && <Knapp variant="secondary" tekst="Avbryt" onClick={() => setRediger(false)} />}
                         </div>
                     </form>
                 )}

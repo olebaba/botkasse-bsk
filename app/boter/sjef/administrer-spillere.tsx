@@ -121,7 +121,12 @@ const AdministrerSpillere = ({ spillere, onSpillerOppdatert, onSpillerSlettet }:
             >
                 <div className="flex justify-end gap-2">
                     <Knapp variant="secondary" tekst="Avbryt" onClick={lukkSlettBekreftelse} />
-                    <Knapp tekst={lagrer ? 'Sletter...' : 'Slett'} onClick={handleSlett} disabled={lagrer} />
+                    <Knapp
+                        variant="danger"
+                        tekst={lagrer ? 'Sletter...' : 'Slett'}
+                        onClick={handleSlett}
+                        disabled={lagrer}
+                    />
                 </div>
             </EnkelModal>
         </div>
