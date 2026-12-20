@@ -125,7 +125,7 @@ test.describe('Forsiden', () => {
 
         const kariKort = page.getByRole('button', { name: /Kari Hansen/ })
         await expect(kariKort).toContainText('700 kr')
-        await expect(kariKort).toContainText('betalt denne sesongen')
+        await expect(kariKort).toContainText('denne sesongen')
         await expect(kariKort).toContainText('0 kr')
         await expect(kariKort).toContainText('Frist 15. mars')
         await expect(kariKort).toContainText('400 kr')
@@ -137,7 +137,7 @@ test.describe('Forsiden', () => {
 
         await klikkKnapp(page, 'Alle sesonger')
         await expect(kariKort).toContainText('800 kr')
-        await expect(kariKort).toContainText('betalt alle sesonger')
+        await expect(kariKort).toContainText('alle sesonger')
     })
 
     test('ekspanderer spillerkort, viser bøter, sesongfilter og åpner Vipps-dialog', async ({ page, context }) => {
@@ -162,6 +162,40 @@ test.describe('Forsiden', () => {
 
         await klikkKnapp(page, 'Avbryt')
         await forventOverskriftSkjult(page, 'Betal bøter i vipps')
+    })
+
+    test('åpner Vipps-lenke gjentatte ganger og også når utklippstavle feiler', async ({ page, context }) => {
+        const vippsForesporsler: string[] = []
+        await page.route('https://qr.vipps.no/**', async (route) => {
+            vippsForesporsler.push(route.request().url())
+            await route.fulfill({ status: 204 })
+        })
+
+        await page.addInitScript(() => {
+            Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: {
+                    writeText: () => Promise.reject(new DOMException('Ikke tillatt', 'NotAllowedError')),
+                },
+            })
+        })
+
+        await lastSide(page, context, '/', 'gjest')
+        await klikkKnapp(page, /Ola Nordmann/)
+        await klikkKnapp(page, 'Betal bøter i Vipps')
+        await forventOverskrift(page, 'Betal bøter i vipps')
+
+        const vippsLenke = page.getByRole('link', { name: 'Åpne Vipps' })
+        const forventetUrl =
+            'https://qr.vipps.no/28/2/01/031/97513023?v=1&a=15000&m=B%C3%B8ter%20for%20m%C3%A5neden%20februar'
+        await expect(vippsLenke).toHaveAttribute('href', forventetUrl)
+
+        await vippsLenke.click()
+        await expect.poll(() => vippsForesporsler.length).toBe(1)
+
+        await vippsLenke.click()
+        await expect.poll(() => vippsForesporsler.length).toBe(2)
+        expect(vippsForesporsler).toEqual([forventetUrl, forventetUrl])
     })
 
     test('innlogget bruker ser egen spiller prioritert øverst', async ({ page, context }) => {

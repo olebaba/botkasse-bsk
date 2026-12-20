@@ -146,8 +146,6 @@ export default function SpillerBøter({
                 </div>
             </div>
 
-            <p className="text-xs text-gray-600 mb-3">Bøter betales innen 15. måneden etter de ble gitt.</p>
-
             <div className="space-y-4">
                 {sorterteSpillere.map((spiller, idx) => (
                     <SpillerKort

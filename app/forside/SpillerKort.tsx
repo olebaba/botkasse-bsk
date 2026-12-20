@@ -213,7 +213,7 @@ const SpillerKort: React.FC<SpillerKortProps> = ({
                                 {formaterBelop(botStatistikk.sumAlle)}
                             </span>
                             <span className="text-xs text-slate-600">
-                                {visAlleSesonger ? 'betalt alle sesonger' : 'betalt denne sesongen'}
+                                {visAlleSesonger ? 'alle sesonger' : 'denne sesongen'}
                             </span>
                         </span>
                     </div>
