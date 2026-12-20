@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useMemo } from 'react'
 import type { Bot } from '@/app/api/boter/[spiller_id]/route.ts'
 import type { Forseelse } from '@/app/api/boter/typer/route.ts'
 import EnkelModal from '@/komponenter/ui/EnkelModal.tsx'
@@ -9,6 +9,8 @@ import { Knapp } from '@/komponenter/ui/Knapp.tsx'
 import AlertBanner, { AlertTypes } from '@/komponenter/ui/AlertBanner.tsx'
 import { useBotRedigering } from '@/hooks/useBotRedigering.ts'
 import { MAKS_KOMMENTAR_LENGDE } from '@/lib/botValidering.ts'
+import { sorterForseelser } from '@/lib/forseelseSortering.ts'
+import { formaterBelop } from '@/lib/formaterBelop.ts'
 
 interface RedigerBotModalProps {
     bot: Bot
@@ -44,6 +46,8 @@ const RedigerBotModal = ({ bot, forseelser, onClose, onBotOppdatert, onBotSlette
         onLukk: onClose,
     })
 
+    const sorterteForseelser = useMemo(() => sorterForseelser(forseelser), [forseelser])
+
     const lukkHvisLedig = () => {
         if (!lagrer) {
             onClose()
@@ -63,9 +67,9 @@ const RedigerBotModal = ({ bot, forseelser, onClose, onBotOppdatert, onBotSlette
                         onChange={(e) => velgForseelse(e.target.value)}
                         className="w-full px-3 py-2 text-base rounded-lg"
                     >
-                        {forseelser.map((forseelse) => (
+                        {sorterteForseelser.map((forseelse) => (
                             <option key={forseelse.id} value={String(forseelse.id)}>
-                                {forseelse.navn} ({Math.round(Number(forseelse.beløp))} kr)
+                                {forseelse.navn} ({formaterBelop(Math.round(Number(forseelse.beløp)))})
                             </option>
                         ))}
                     </Select>

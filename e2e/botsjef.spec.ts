@@ -14,7 +14,7 @@ test.describe('Botsjef-flyter', () => {
         await page.getByText('Kari Hansen').first().click()
         await forventTekst(page, 'Velg spillere (2 valgt)')
 
-        await page.locator('#forseelse').selectOption('2')
+        await page.getByRole('radio', { name: /Glemte drakt/ }).click()
         await expect(page.locator('#beløp')).toHaveValue('100.0')
 
         await page.locator('#kampdag').check()
@@ -26,6 +26,80 @@ test.describe('Botsjef-flyter', () => {
         await forventTekst(page, '2 bøter lagt til!')
         expect(api.opprettedeBoter).toHaveLength(2)
         expect(api.opprettedeBoter.every((b) => b.beløp === 200 && b.forseelsesId === '2')).toBe(true)
+    })
+
+    test('sorterer mest brukte forseelser øverst, støtter søk og viser alle ved behov', async ({ page, context }) => {
+        const mangeForseelser = [
+            {
+                id: '10',
+                navn: '📱 Mobil i garderoben',
+                beløp: 75,
+                beskrivelse: 'Telefon ringer',
+                oppdatert: '2025-09-01',
+                antallBoter: 1,
+            },
+            {
+                id: '11',
+                navn: '👕 Glemte drakt',
+                beløp: 100,
+                beskrivelse: 'Uten kampdrakt',
+                oppdatert: '2025-09-02',
+                antallBoter: 14,
+            },
+            {
+                id: '12',
+                navn: '⏰ For sent til trening',
+                beløp: 50,
+                beskrivelse: 'Komme for sent',
+                oppdatert: '2025-09-03',
+                antallBoter: 8,
+            },
+            {
+                id: '13',
+                navn: '🏑 Glemte kølle',
+                beløp: 150,
+                beskrivelse: 'Måtte låne kølle',
+                oppdatert: '2025-09-04',
+                antallBoter: 4,
+            },
+            {
+                id: '14',
+                navn: '🧦 Feil sokker',
+                beløp: 50,
+                beskrivelse: 'Ikke klubbsokker',
+                oppdatert: '2025-09-05',
+                antallBoter: 3,
+            },
+            {
+                id: '15',
+                navn: '🍺 Åpen drikke i garderoben',
+                beløp: 200,
+                beskrivelse: 'Sjelden forseelse',
+                oppdatert: '2025-09-06',
+                antallBoter: 0,
+            },
+        ]
+
+        await lastSide(page, context, '/boter/sjef', 'admin', { forseelser: mangeForseelser })
+
+        const valg = page.getByRole('radio')
+        await expect(valg).toHaveCount(5)
+        await expect(valg.nth(0)).toContainText('Glemte drakt')
+        await expect(valg.nth(0)).toContainText('14 gitt')
+        await expect(valg.nth(1)).toContainText('For sent til trening')
+        await expect(valg.nth(2)).toContainText('Glemte kølle')
+
+        // Søk finner forseelse som er utenfor topp 5
+        const sok = page.getByLabel('Søk etter forseelse')
+        await sok.fill('Åpen drikke')
+        await expect(valg).toHaveCount(1)
+        await expect(valg.first()).toContainText('Åpen drikke i garderoben')
+
+        // Tøm søk og utvid til alle forseelser
+        await page.getByRole('button', { name: 'Tøm søk' }).click()
+        await expect(valg).toHaveCount(5)
+        await klikkKnapp(page, 'Vis alle forseelser (6)')
+        await expect(valg).toHaveCount(6)
     })
 
     test('legger til ny spiller uten reload og håndterer duplikat draktnummer (409)', async ({ page, context }) => {

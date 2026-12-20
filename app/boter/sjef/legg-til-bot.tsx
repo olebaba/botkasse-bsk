@@ -1,18 +1,20 @@
 'use client'
-import React from 'react'
+import React, { useMemo } from 'react'
 import Header from '@/komponenter/ui/Header.tsx'
 import AlertBanner from '@/komponenter/ui/AlertBanner.tsx'
 import SpillerVelger from '@/komponenter/spillere/SpillerVelger.tsx'
 import BotSkjemaInputs from '@/komponenter/boter/BotSkjemaInputs.tsx'
 import { useBotSkjema } from '@/hooks/useBotSkjema.ts'
+import { beregnAntallPerForseelse } from '@/lib/forseelseSortering.ts'
 import type { Spiller } from '@/lib/spillereService.ts'
 import type { Forseelse } from '@/app/api/boter/typer/route.ts'
 
-export default function LeggTilBot({ spillere, forseelser }: { spillere: Spiller[]; forseelser: Forseelse[] }) {
+const LeggTilBot = ({ spillere, forseelser }: { spillere: Spiller[]; forseelser: Forseelse[] }) => {
     const {
         valgteSpillere,
         belop,
         dato,
+        forseelsesId,
         melding,
         erKampdag,
         kommentar,
@@ -26,6 +28,8 @@ export default function LeggTilBot({ spillere, forseelser }: { spillere: Spiller
         handleLeggTilBoter,
     } = useBotSkjema()
 
+    const antallPerForseelse = useMemo(() => beregnAntallPerForseelse(spillere), [spillere])
+
     return (
         <div className="p-4">
             <Header size="medium" text="Legg til bot for spillere" />
@@ -38,6 +42,8 @@ export default function LeggTilBot({ spillere, forseelser }: { spillere: Spiller
                 />
                 <BotSkjemaInputs
                     forseelser={forseelser}
+                    antallPerForseelse={antallPerForseelse}
+                    valgtForseelseId={forseelsesId}
                     belop={belop}
                     dato={dato}
                     erKampdag={erKampdag}
@@ -55,3 +61,5 @@ export default function LeggTilBot({ spillere, forseelser }: { spillere: Spiller
         </div>
     )
 }
+
+export default LeggTilBot
