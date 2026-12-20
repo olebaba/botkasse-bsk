@@ -84,10 +84,10 @@ const Forside = ({ bruker, gjestebrukerAction }: ForsideProps) => {
 
             <Header size="large" text="BSK Botkasse" className="mb-6" />
 
-            <section className="bg-slate-900 text-white rounded-2xl p-5 mb-6 border border-slate-800 shadow-sm">
+            <section className="bg-bsk-bla text-white rounded-2xl p-5 mb-6 border border-bsk-bla-dark shadow-sm">
                 <div className="flex items-start justify-between gap-4">
                     <div>
-                        <p className="text-sm font-medium text-slate-300">Lagkassen</p>
+                        <p className="text-sm font-medium text-blue-100">Lagkassen</p>
                         <div className="mt-1">
                             <AnimertTeller
                                 målVerdi={kasseBeregning}
@@ -96,19 +96,16 @@ const Forside = ({ bruker, gjestebrukerAction }: ForsideProps) => {
                             />
                         </div>
                     </div>
-                    <span
-                        aria-hidden="true"
-                        className={`text-2xl ${lasterKasseBeregning ? 'animate-spin-cool' : ''}`}
-                    >
+                    <span aria-hidden="true" className={`text-2xl ${lasterKasseBeregning ? 'animate-spin-cool' : ''}`}>
                         💰
                     </span>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center gap-3">
+                <div className="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center gap-3">
                     <button
                         type="button"
                         onClick={() => setVisUtgifter(true)}
-                        className="inline-flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-medium px-3.5 py-2 transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center rounded-lg bg-white/15 hover:bg-white/25 text-white text-sm font-medium px-3.5 py-2 transition-colors cursor-pointer"
                     >
                         Se utgifter
                     </button>

@@ -5,6 +5,8 @@
 @theme {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
+    --color-bsk-bla: #004b93;
+    --color-bsk-bla-dark: #003b73;
     --color-vipps-orange: #ff5b24;
     --color-vipps-orange-dark: #e14d20;
     --color-vipps-dark-blue: #00315d;
