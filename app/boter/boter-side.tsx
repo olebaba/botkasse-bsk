@@ -26,7 +26,7 @@ export const BoterSide = () => {
     const gjeldendeSesong = hentSesongTekst()
 
     return (
-        <div className="container mx-auto p-4 mt-28">
+        <div className="p-4">
             <Header size="large" text={`Bøtesatser for ${gjeldendeSesong}`} className="mb-6" />
 
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">

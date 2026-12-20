@@ -28,6 +28,51 @@ test.describe('Forsiden', () => {
         await forventOverskriftSkjult(page, 'Utgifter fra botkassen')
     })
 
+    test('hindrer scrolling av bakgrunnen mens bottom sheet er åpen og gjenoppretter scroll-posisjon', async ({
+        page,
+        context,
+    }) => {
+        await lastSide(page, context, '/', 'gjest')
+        await forventOverskrift(page, 'Kari Hansen')
+
+        await page.evaluate(() => window.scrollTo(0, 120))
+        const scrollForApning = await page.evaluate(() => window.scrollY)
+        expect(scrollForApning).toBeGreaterThan(0)
+
+        await klikkKnapp(page, 'Se utgifter')
+        await forventOverskrift(page, 'Utgifter fra botkassen')
+
+        const stilNarApen = await page.evaluate(() => ({
+            htmlOverflow: document.documentElement.style.overflow,
+            bodyOverflow: document.body.style.overflow,
+            bodyPosition: document.body.style.position,
+        }))
+        expect(stilNarApen).toEqual({
+            htmlOverflow: 'hidden',
+            bodyOverflow: 'hidden',
+            bodyPosition: 'fixed',
+        })
+
+        await page.mouse.wheel(0, 400)
+        expect(await page.evaluate(() => window.scrollY)).toBe(0)
+
+        await klikkKnapp(page, 'Lukk')
+        await forventOverskriftSkjult(page, 'Utgifter fra botkassen')
+
+        const tilstandEtterLukking = await page.evaluate(() => ({
+            htmlOverflow: document.documentElement.style.overflow,
+            bodyOverflow: document.body.style.overflow,
+            bodyPosition: document.body.style.position,
+            scrollY: window.scrollY,
+        }))
+        expect(tilstandEtterLukking).toEqual({
+            htmlOverflow: '',
+            bodyOverflow: '',
+            bodyPosition: '',
+            scrollY: scrollForApning,
+        })
+    })
+
     test('filtrerer mellom gjeldende sesong og alle sesonger inkl. skjult spiller', async ({ page, context }) => {
         await lastSide(page, context, '/', 'gjest')
 

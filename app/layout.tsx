@@ -35,7 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <html lang="no">
             <body className="antialiased">
                 <Navbar />
-                {children}
+                <main className="pt-20 pb-24 sm:pb-8 max-w-3xl mx-auto">{children}</main>
                 <SpeedInsights />
                 <Analytics />
             </body>
