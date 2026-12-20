@@ -7,6 +7,11 @@
     --color-foreground: var(--foreground);
     --color-bsk-bla: #004b93;
     --color-bsk-bla-dark: #003b73;
+    --color-bsk-gul: var(--bsk-gul);
+    --color-bsk-gul-mork: var(--bsk-gul-mork);
+    --color-bsk-marine: var(--bsk-marine);
+    --color-bsk-overflate: var(--bsk-overflate);
+    --color-bsk-kant: var(--bsk-kant);
     --color-vipps-orange: #ff5b24;
     --color-vipps-orange-dark: #e14d20;
     --color-vipps-dark-blue: #00315d;
@@ -26,7 +31,7 @@ html {
 body {
     color: var(--foreground);
     background: var(--background);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 @layer utilities {
@@ -36,8 +41,10 @@ body {
 }
 
 @layer base {
-    tr {
-        @apply hover:bg-yellow-100;
+    @media (hover: hover) {
+        tr {
+            @apply hover:bg-yellow-100;
+        }
     }
 
     button:not(:disabled),

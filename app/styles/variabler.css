@@ -1,5 +1,10 @@
 /* CSS variabler for farger og temaer */
 :root {
-    --background: #ffffff;
-    --foreground: #171717;
+    --background: #f7f7f5;
+    --foreground: #0f172a;
+    --bsk-gul: #fde047;
+    --bsk-gul-mork: #eab308;
+    --bsk-marine: #00315d;
+    --bsk-overflate: #ffffff;
+    --bsk-kant: #e2e8f0;
 }
