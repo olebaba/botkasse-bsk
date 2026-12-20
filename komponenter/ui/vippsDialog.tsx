@@ -50,7 +50,7 @@ const VippsDialog = ({
                 setVisBelop(true)
                 router.push(vippsUrl)
                 setSpiller(undefined)
-            }, 1000)
+            }, 700)
         })
     }
 
