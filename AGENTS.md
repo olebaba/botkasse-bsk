@@ -61,6 +61,13 @@ Hooks viser tilbakemelding med `melding` og `AlertTypes` (se `hooks/useBotSkjema
 - Dato og tid via `lib/dayjs.ts`, aldri `dayjs` direkte
 - Ingen `fetch()` i komponenter, bruk tjenestefunksjonene i `lib/*Service.ts`
 
+## Design og UI
+
+- **Mobile-first (PWA):** Optimaliser for tommelbruk på mobil. Bruk minst `text-base` (16px) på `<input>`/`<select>` (unngår iOS-zoom) og minst `min-h-11` (44px) på interaktive trykkflater
+- **Farger og tema:** Kun lyst tema (ikke bruk `dark:`-klasser). Bruk klubbfargene BSK-blå (`bg-bsk-bla`, `#004b93`) og BSK-gul (`yellow-300`). Vipps-oransje (`vipps-orange`) er reservert Vipps-betaling
+- **Beløp:** Formater alltid kronebeløp med norsk tusenskille (`lib/formaterBelop.ts`) og `tabular-nums`
+- **Komponenter:** Ikke overstyr bakgrunnsfarger på `Knapp` via `className` (bruker `classNames`, ikke `tailwind-merge`) — bruk eller utvid `variant`. Unngå nøstede interaktive elementer
+
 ## Git og PR
 
 - Egen branch per endring, aldri direkte på `main`
