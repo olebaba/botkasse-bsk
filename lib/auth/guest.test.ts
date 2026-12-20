@@ -13,9 +13,11 @@ vi.mock('@/lib/auth/authConfig.ts', () => ({
 
 import { sql } from '@vercel/postgres'
 import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
 import { hash } from '@node-rs/argon2'
 import { lucia } from '@/lib/auth/authConfig.ts'
 import { guest } from '@/lib/auth/guest.ts'
+import { E2E_GJESTEKODE } from '@/lib/auth/validateRequest.ts'
 
 const lagFormData = (kode: string | null) => {
     const formData = new FormData()
@@ -86,5 +88,22 @@ describe('guest', () => {
             'sesjon-id',
             expect.objectContaining({ maxAge: 60 * 60 * 24 * 365 }),
         )
+    })
+
+    it('bruker egen testkode og setter e2e_rolle-cookie uten å kalle Postgres når PLAYWRIGHT_TEST_AUTH er aktivert', async () => {
+        vi.stubEnv('PLAYWRIGHT_TEST_AUTH', 'true')
+        const sett = vi.fn()
+        vi.mocked(cookies).mockResolvedValue({ set: sett } as never)
+
+        const feilResultat = await guest(lagFormData('Hemmelig'))
+        expect(feilResultat).toEqual({ error: 'Feil kode oppgitt.' })
+        expect(sett).not.toHaveBeenCalled()
+
+        await guest(lagFormData(E2E_GJESTEKODE))
+
+        expect(sql).not.toHaveBeenCalled()
+        expect(lucia.createSession).not.toHaveBeenCalled()
+        expect(sett).toHaveBeenCalledWith('e2e_rolle', 'gjest', { path: '/' })
+        expect(redirect).toHaveBeenCalledWith('/')
     })
 })

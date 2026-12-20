@@ -63,6 +63,12 @@ export const settOppApiMock = async (page: Page, valg: ApiMockValg = {}): Promis
         const path = url.pathname
         const method = request.method()
 
+        const cookies = await page.context().cookies(request.url())
+        const harRolle = cookies.some((cookie) => cookie.name === 'e2e_rolle' && cookie.value.length > 0)
+        if (!harRolle) {
+            return jsonSvar(route, { error: 'Ikke innlogget' }, 401)
+        }
+
         if (path === '/api/spillere') {
             const svar = behandleSpillereRute(route, url, kontroller)
             if (svar) return svar

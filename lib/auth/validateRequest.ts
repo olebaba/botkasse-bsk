@@ -3,7 +3,8 @@ import type { Session, User } from 'lucia'
 import { cookies } from 'next/headers'
 import { lucia } from '@/lib/auth/authConfig.ts'
 
-const E2E_ROLLE_COOKIE = 'e2e_rolle'
+export const E2E_ROLLE_COOKIE = 'e2e_rolle'
+export const E2E_GJESTEKODE = 'e2e-gjestekode'
 
 const E2E_BRUKERE: Record<'gjest' | 'bruker' | 'admin', User> = {
     gjest: { id: 'e2e-gjest', brukernavn: 'gjest', type: 'gjest', spiller_id: null },
@@ -11,7 +12,7 @@ const E2E_BRUKERE: Record<'gjest' | 'bruker' | 'admin', User> = {
     admin: { id: 'e2e-admin', brukernavn: '98765432', type: 'admin', spiller_id: '10' },
 }
 
-const erPlaywrightTestAuth = () =>
+export const erPlaywrightTestAuth = () =>
     process.env.PLAYWRIGHT_TEST_AUTH === 'true' && !process.env.VERCEL && !process.env.VERCEL_ENV
 
 export const validateRequest = cache(async (): Promise<{ user: User | null; session: Session | null }> => {

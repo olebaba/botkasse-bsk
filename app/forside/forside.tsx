@@ -2,7 +2,6 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import SpillerBøter from '@/app/forside/spiller-bøter.tsx'
-import GjesteTilgangModal from '@/app/forside/components/GjesteTilgangModal.tsx'
 import AnimertTeller from '@/app/forside/components/AnimertTeller.tsx'
 import SpillerKort from '@/app/forside/SpillerKort'
 import VippsDialog from '@/komponenter/ui/vippsDialog.tsx'
@@ -16,16 +15,14 @@ import { beregnSum } from '@/lib/botBeregning.ts'
 import { summerUtgifter } from '@/lib/utgiftService.ts'
 import { fjernBotFraSpillere, oppdaterBotISpillere } from '@/lib/spillerListe.ts'
 import type { User } from 'lucia'
-import type { ActionResult } from '@/lib/auth/authConfig.ts'
 import type { Spiller } from '@/lib/spillereService'
 import type { Bot } from '@/app/api/boter/[spiller_id]/route.ts'
 
 interface ForsideProps {
-    bruker?: User
-    gjestebrukerAction: (formData: FormData) => Promise<ActionResult>
+    bruker: User
 }
 
-const Forside = ({ bruker, gjestebrukerAction }: ForsideProps) => {
+const Forside = ({ bruker }: ForsideProps) => {
     const { spillere, setSpillereMedBoter, loading: lasterSpillere } = useSpillere(true)
     const { forseelser } = useForseelser()
     const { utgifter, laster: lasterUtgifter, error: utgiftFeil } = useUtgifter()
@@ -67,10 +64,6 @@ const Forside = ({ bruker, gjestebrukerAction }: ForsideProps) => {
     }, [spillere, utgifter])
 
     const lasterKasseBeregning = lasterSpillere || lasterUtgifter
-
-    if (!bruker) {
-        return <GjesteTilgangModal gjestebrukerAction={gjestebrukerAction} />
-    }
 
     return (
         <div className="p-4">
