@@ -143,7 +143,7 @@ const RedigerBotModal = ({ bot, forseelser, onClose, onBotOppdatert, onBotSlette
                                 disabled={lagrer}
                             />
                             <Knapp
-                                className="bg-red-600 hover:bg-red-700"
+                                variant="danger"
                                 tekst={lagrer ? 'Sletter...' : 'Bekreft sletting'}
                                 onClick={handleSlett}
                                 disabled={lagrer}
@@ -153,7 +153,7 @@ const RedigerBotModal = ({ bot, forseelser, onClose, onBotOppdatert, onBotSlette
                 ) : (
                     <div className="flex flex-wrap justify-between gap-2 pt-3 border-t border-gray-200">
                         <Knapp
-                            className="bg-red-600 hover:bg-red-700"
+                            variant="danger"
                             tekst="Slett bot"
                             onClick={() => setVisSlettBekreftelse(true)}
                             disabled={lagrer}

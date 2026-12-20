@@ -59,7 +59,7 @@ const GjesteTilgangModal = ({ gjestebrukerAction }: GjesteTilgangModalProps) => 
                 <Input placeholder="Kode" rediger={true} tittel="Skriv inn kode" />
                 <div className="flex justify-end space-x-3">
                     <Knapp
-                        className="text-white ml-auto"
+                        className="ml-auto"
                         type="submit"
                         tekst={lasterSkjema ? 'Laster...' : 'Send inn'}
                         disabled={lasterSkjema}

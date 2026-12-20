@@ -52,10 +52,7 @@ const OpprettBrukerSeksjon = () => (
             Som registrert bruker får du lettere tilgang til dine egne bøter og kan oppdatere informasjon din.
         </p>
         <Link href="/signup">
-            <Knapp
-                tekst="Registrer deg her"
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors duration-200"
-            />
+            <Knapp tekst="Registrer deg her" className="w-full font-semibold" />
         </Link>
     </div>
 )
@@ -96,11 +93,7 @@ export const MinSideClient = ({ brukerId, brukernavn, erGjest, logoutAction }: M
                     {!erGjest && <div className="w-full border-t border-slate-200 my-6" />}
                     {!erGjest && (
                         <form action={logoutAction} className="w-full">
-                            <Knapp
-                                tekst="Logg ut"
-                                type="submit"
-                                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors duration-200"
-                            />
+                            <Knapp tekst="Logg ut" type="submit" className="w-full font-semibold" />
                         </form>
                     )}
                 </div>
