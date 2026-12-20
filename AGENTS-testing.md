@@ -33,10 +33,8 @@ Ingen enhetstestrammeverk for komponenter, og det skal ikke legges til uten besk
 
 ## E2E-tester (Playwright)
 
-- Ligger i `e2e/*.spec.ts` og kjøres med `bun run test:e2e` (eller `bun run test:e2e:ui` lokalt)
-- Kjører helt isolert fra produksjonsdatabasen på egen port (`3100`, `reuseExistingServer: false`): `playwright.config.ts` overstyrer alle `POSTGRES_*`/`DATABASE_URL`-variabler til en blokkert lokal adresse og setter `PLAYWRIGHT_TEST_AUTH=true` (deaktivert på alle Vercel-miljøer)
-- `lib/auth/validateRequest.ts` leser test-cookien `e2e_rolle` (`gjest`, `bruker`, `admin`) via `settTestRolle()` i `e2e/hjelpere/auth.ts`
-- Alle `/api/**`-kall mockes med `settOppApiMock(page)` i `e2e/hjelpere/apiMock.ts` (rutehåndterere i `e2e/hjelpere/apiRuter.ts`), som også låser nettleserklokken til en statisk dato (`TEST_DATO` i `e2e/hjelpere/testdata.ts`) for 100 % deterministiske sesong- og månedsberegninger
+- Ligger i `e2e/*.spec.ts`, kjøres med `test:e2e`, og kjører isolert fra Postgres med test-auth og på mobil-viewport (`Pixel 5`)
+- Sett testrolle (`gjest`, `bruker`, `admin`) med `settTestRolle()` i `e2e/hjelpere/auth.ts`
+- Mock `/api/**` med `settOppApiMock(page)` i `e2e/hjelpere/apiMock.ts` (ruter i `e2e/hjelpere/apiRuter.ts`), som også låser klokken til `TEST_DATO` i `e2e/hjelpere/testdata.ts`
 - Gjenbruk side- og assertion-hjelpere fra `e2e/hjelpere/side.ts` (`lastSide`, `forventOverskrift`, `forventTekst`, `klikkKnapp`, m.fl.)
 - Hjelperne i `e2e/hjelpere/side.ts` gjør delstreng-matching på `name` som standard: gi ikonknapper unike `aria-label` som ikke overlapper synlige knapptekster (f.eks. «Steng» i stedet for «Lukk vindu» når en «Lukk»-knapp finnes), eller send `{ exact: true }`
-- Testene kjører på mobil-viewport (`Pixel 5`)
