@@ -184,4 +184,42 @@ test.describe('Forsiden', () => {
         await page.reload()
         await expect(page.locator('h3').first()).toHaveText('Anders Berg')
     })
+
+    test('har ingen horisontal overflow på smal Android-skjerm', async ({ page, context }) => {
+        const skjermBredde = 360
+        await page.setViewportSize({ width: skjermBredde, height: 800 })
+
+        const forventIngenHorisontalOverflow = async (kontekst: string) => {
+            const maal = await page.evaluate(() => ({
+                scrollWidth: document.documentElement.scrollWidth,
+                innerWidth: window.innerWidth,
+            }))
+            expect(maal.scrollWidth, `${kontekst}: ${JSON.stringify(maal)}`).toBeLessThanOrEqual(skjermBredde)
+            expect(maal.innerWidth, `${kontekst}: ${JSON.stringify(maal)}`).toBeLessThanOrEqual(skjermBredde)
+        }
+
+        await lastSide(page, context, '/', 'admin')
+        await forventOverskrift(page, 'Ola Nordmann')
+        await forventIngenHorisontalOverflow('forside')
+
+        // Sjekk også med ekspandert spillerkort (inneholder sesong-select)
+        await page
+            .getByRole('button', { name: /Ola Nordmann/ })
+            .first()
+            .click()
+        await expect(page.locator('#sesong-7')).toBeVisible()
+        await forventIngenHorisontalOverflow('forside med ekspandert spillerkort')
+
+        await lastSide(page, context, '/boter', 'admin')
+        await forventOverskrift(page, /Bøtesatser/)
+        await forventIngenHorisontalOverflow('bøtesatser')
+
+        await lastSide(page, context, '/minside', 'admin')
+        await forventOverskrift(page, 'Min side')
+        await forventIngenHorisontalOverflow('min side')
+
+        await lastSide(page, context, '/boter/sjef', 'admin')
+        await forventOverskrift(page, 'Legg til bot')
+        await forventIngenHorisontalOverflow('botsjef')
+    })
 })
